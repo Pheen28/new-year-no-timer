@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Jeni ✦</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#170e13;color:#ffe4ef}
+main {
+  height:100vh;height:100dvh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+button {
+  display:block;position:relative;cursor:pointer;border:none;padding:0;
+  touch-action:manipulation;background:transparent;-webkit-tap-highlight-color:transparent;
+}
+#light {
+  position:absolute;top:calc(59% - 20px);left:50%;transform:translate(-50%,-32px);
+  width:min(86vw,400px);height:calc(41% + 52px);z-index:2;
+}
+#light span {
+  position:absolute; left:50%; top:32px; transform:translate(-50%,-75%);
+  color:#f2ceb8; font:italic clamp(19px,3.3vh,25px) Georgia,serif; white-space:nowrap;
+}
+#light:focus-visible span, #flowers:focus-visible {outline:2px solid #8c2544;outline-offset:7px}
+#light[hidden] {display:none}
+#flowers {width:min(96vw,78vh,690px);pointer-events:auto}
+#flowers:disabled {pointer-events:none}
+svg {display:block;width:100%;height:auto;filter:drop-shadow(0 4px 8px #a8426510)}
+h1 {position:relative;margin:0;font:italic clamp(19px,min(8.6vw,7vh),61px)/1.2 Georgia,serif}
+small {position:relative;margin-top:9px;color:#f2b6cf;font:italic 7px/1.2 Georgia,serif}
+#flowers,h1,small {visibility:hidden;opacity:0}
+</style>
+</head>
+<body>
+<main>
+  <canvas aria-hidden="true"></canvas>
+  <button id="light" type="button" aria-label="2026. Tap it to light the fuse"><span>Tap it</span></button>
+  <button id="flowers" type="button" disabled aria-label="Replay the New Year fireworks"><svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="monospace" font-weight="bold" text-anchor="middle" font-size="5.4" aria-label="Three pink roses made of tiny characters" role="img"><defs><g id="red0"><g transform="translate(140 185) scale(1 1.15)"><path d="M77 119 Q70 81 108 78 Q119 47 153 61 Q175 38 197 64 Q231 57 235 94 Q254 108 227 147 Q201 185 161 189 Q101 186 77 119Z" fill="#77244f" stroke="none" stroke-width="3" stroke-linejoin="round"/></g><text x="307 310 313 316 319" y="242" fill="#ffb6d8">*xx*x</text><text x="301 304 322 325 328" y="246" fill="#ffb6d8">%#xo#</text><text x="307" y="246" fill="#ba427b">x</text><text x="310 313 316" y="246" fill="#8e2e5e">x+#</text><text x="319" y="246" fill="#a4386d">x</text><text x="265 268 271 274 277 280 283 286 295 298 328 331" y="250" fill="#ffb6d8">x#*oxx*o*###</text><text x="301 304 307 310 313 316 319 322 325" y="250" fill="#8e2e5e">o*o+%*o##</text><text x="259 262 289 292 295 334" y="254" fill="#ffb6d8">xx+o++</text><text x="265" y="254" fill="#a4386d">#</text><text x="268 271 274 277 280 283 298 301 304 307 310 313 316 319 322 325 328" y="254" fill="#8e2e5e">x+*x#o%+o*%*o%*x#</text><text x="286" y="254" fill="#fea3cc">+</text><text x="331" y="254" fill="#ffa8d0">o</text><text x="253 256 337 340 343 346 349 352 355 358" y="258" fill="#ffb6d8">%%xx%*+o+o</text><text x="259" y="258" fill="#b64078">+</text><text x="262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="258" fill="#8e2e5e">#%#%+**xox%x++#o+oo%xo++</text><text x="334" y="258" fill="#fa92c1">%</text><text x="253 289 292 295 298 361 364" y="262" fill="#ffb6d8">#+#+++%</text><text x="256 259 262 265 268 271 274 277 280 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="262" fill="#8e2e5e">%#+%ox%*%x%+%ox**%#x*%#*+%</text><text x="283" y="262" fill="#ba427b">x</text><text x="286" y="262" fill="#fea3cc">*</text><text x="301" y="262" fill="#ffb2d6">*</text><text x="304 358" y="262" fill="#ca5089">o%</text><text x="250 274 277 280 283 304 307 310 364 367" y="266" fill="#ffb6d8">#o##+x%#+o</text><text x="253" y="266" fill="#de619a">*</text><text x="256 259 262 265 268 271 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="266" fill="#8e2e5e">+x#+x*+%+x%*+#***ox%*o</text><text x="286 301" y="266" fill="#ffb2d6">#o</text><text x="289 292 295 298" y="266" fill="#ffa8d0">x#*o</text><text x="313" y="266" fill="#f884b7">#</text><text x="247 250 268 271 313 316 340 343 346 367 370" y="270" fill="#ffb6d8">xx+%oo#%%+%</text><text x="253 256 259 322 325 328 331 334 355 358 361 364" y="270" fill="#8e2e5e">%*x#+xo%xo%o</text><text x="262" y="270" fill="#a4386d">%</text><text x="265" y="270" fill="#fea3cc">%</text><text x="274 337" y="270" fill="#ffa8d0">x+</text><text x="277 280 283 286 289 292 295 298 301 304 307 310" y="270" fill="#fb97c4">#+*ox*%%*xxx</text><text x="319 349" y="270" fill="#fa92c1">##</text><text x="352" y="270" fill="#9f366a">*</text><text x="238 241 244 247 253 256 259 262 289 292 295 298 301 304 307 310 313 316 319 322 337 340 349 352 355 358 370" y="274" fill="#ffb6d8">o%+oo++#o%+*##o%#**%o#xo*%+</text><text x="250" y="274" fill="#b64078">o</text><text x="265" y="274" fill="#ffa8d0">#</text><text x="268 271 274 277 280 283 286" y="274" fill="#fa8ebe">##*++ox</text><text x="325 328 331 334 361 364 367" y="274" fill="#8e2e5e">o#+o+%#</text><text x="343 346" y="274" fill="#ffb2d6">%+</text><text x="229 232 235 247 250 283 286 316 319 322 340 361 364 373" y="278" fill="#ffb6d8">x#%%%x*%o%*+##</text><text x="238 289 370" y="278" fill="#fa92c1">##%</text><text x="241 292 295 298 301 304 307 310 328 331 334 367" y="278" fill="#8e2e5e">%#+*x***#x**</text><text x="244" y="278" fill="#993365">*</text><text x="253 343 346 349 352 355 358" y="278" fill="#ffa8d0">#o%##%%</text><text x="256 259 262 265 268 271 274 277 280" y="278" fill="#f782b6">o++oo+%ox</text><text x="313" y="278" fill="#ca5089">+</text><text x="325" y="278" fill="#de619a">o</text><text x="337" y="278" fill="#ba427b">+</text><text x="223 226 244 280 325 340 364 367 373" y="282" fill="#ffb6d8">oo%xx+#**</text><text x="229 322 328" y="282" fill="#fa92c1">%%#</text><text x="232 235 238 286 289 292 295 298 301 304 307 310 313 316 319 331 334 337 370" y="282" fill="#8e2e5e">%o**x*x**xo*o%%*o%%</text><text x="241" y="282" fill="#fea3cc">+</text><text x="247" y="282" fill="#f782b6">+</text><text x="250 253 256 259 262 265 268 271 274" y="282" fill="#ef71a9">x%o+%%+o*</text><text x="277" y="282" fill="#fd9fca">#</text><text x="283" y="282" fill="#a4386d">%</text><text x="343" y="282" fill="#ffa8d0">%</text><text x="346 349 352 355 358 361" y="282" fill="#fc9cc8">+x+o#o</text><text x="220 223 241 277 295 298 301 304 307 310 313 328 331 343 367 370 373" y="286" fill="#ffb6d8">%*o*#o**%*x%%#*ox</text><text x="226 229 232 235 280 283 286 289 319 322 325 334 337" y="286" fill="#8e2e5e">x*+o#o*%*x%*x</text><text x="238 316" y="286" fill="#ffb2d6">#x</text><text x="244 247 250 253 256 259 262 265 268 271" y="286" fill="#e0639c">#*o#o%*+#%</text><text x="274" y="286" fill="#e668a1">o</text><text x="292" y="286" fill="#ba427b">x</text><text x="340" y="286" fill="#f173ab">o</text><text x="346 349 352 355 358 361 364" y="286" fill="#fb97c4">+*%+%oo</text><text x="220 238 274 292 316 319 331 343 370 373 376" y="290" fill="#ffb6d8">+*%o%#%++xx</text><text x="223 226 229 232 280 283 286 322 325 328 337 340" y="290" fill="#8e2e5e">#*+++*o%o%#o</text><text x="235" y="290" fill="#ca5089">o</text><text x="241 244 247 250 253 256 259 262 265 268 271" y="290" fill="#cc528b">xo+x*x**x%*</text><text x="277" y="290" fill="#fa92c1">+</text><text x="289" y="290" fill="#f173ab">o</text><text x="295 298 301 304 307 310 313 346 349 352 355 358 361 364 367" y="290" fill="#fa8ebe">x*oxxx%o%oo*+ox</text><text x="334" y="290" fill="#fea3cc">%</text><text x="217 235 238 241 244 274 289 319 322 334 343 370 373 376" y="294" fill="#ffb6d8">*+%%+%%o+xoo%o</text><text x="220" y="294" fill="#ca5089">%</text><text x="223 226 229 277 280 283 286 325 328 331 340" y="294" fill="#8e2e5e">##%*%o+%#+*</text><text x="232" y="294" fill="#fa92c1">+</text><text x="247 367" y="294" fill="#ffa8d0">##</text><text x="250 253 256 259 262 265 268 271" y="294" fill="#c24982">#+xo*+%o</text><text x="292" y="294" fill="#f67ab0">*</text><text x="295 310 313 316" y="294" fill="#f576ae">#+#x</text><text x="298" y="294" fill="#fa8ebe">o</text><text x="301" y="294" fill="#fd9fca">o</text><text x="304" y="294" fill="#fc9cc8">*</text><text x="307 346 349 352 355 358 361 364" y="294" fill="#f782b6">%%o++#**</text><text x="337" y="294" fill="#9f366a">o</text><text x="217 226 229 232 247 250 253 274 289 292 295 298 307 310 313 322 337 343 367 373 379" y="298" fill="#ffb6d8">*x+**x#%x####**##**ox</text><text x="220 223 277 280 283 325 328 331 340" y="298" fill="#8e2e5e">xoo#x#x+x</text><text x="235 238 241 244 364 370" y="298" fill="#ffa8d0">+o#%%%</text><text x="256 259 262 265 268 271" y="298" fill="#b13e75">+o+o+%</text><text x="286" y="298" fill="#de619a">#</text><text x="301" y="298" fill="#fea3cc">#</text><text x="304" y="298" fill="#ffb2d6">%</text><text x="316" y="298" fill="#dc6098">+</text><text x="319" y="298" fill="#f989bb">%</text><text x="334" y="298" fill="#f884b7">o</text><text x="346 349 352 355 358 361" y="298" fill="#f782b6">%#ox%o</text><text x="376" y="298" fill="#f781b5">+</text><text x="214 217 223 256 274 289 313 322 337 343 361 364 376 382" y="302" fill="#ffb6d8">**%+x%%xox%*+o</text><text x="220" y="302" fill="#f781b5">%</text><text x="226 253 286 319 373" y="302" fill="#ffa8d0">oxo*%</text><text x="229 232 235 238 241 244 247 250" y="302" fill="#fc9cc8">%#o#*o%x</text><text x="259 310" y="302" fill="#fc9bc7">#o</text><text x="262 265 268 271" y="302" fill="#ad3c72">x##+</text><text x="277 280 283 292 295 298 301 304 307 325 328 331 334" y="302" fill="#8e2e5e">%##*x+#%+#x+#</text><text x="316" y="302" fill="#b8417a">#</text><text x="340 379" y="302" fill="#fa92c1">+%</text><text x="346 349 352 355 358" y="302" fill="#f576ae">o#%%o</text><text x="367 370" y="302" fill="#fd9fca">+*</text><text x="214 217 220 259 262 274 307 310 316 319 337 340 358 361 376 382" y="306" fill="#ffb6d8">%%%o+*#xox+o%%o+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256" y="306" fill="#fa8ebe">*+%x*+oo*x%+</text><text x="265 268 271" y="306" fill="#9b3467">**+</text><text x="277" y="306" fill="#f884b7">+</text><text x="280 283 286 289 292 295 298 301 304 322 325 328 331 334 379" y="306" fill="#8e2e5e">x%#*%x##%#x#**#</text><text x="313" y="306" fill="#a6396e">#</text><text x="343" y="306" fill="#f782b6">*</text><text x="346 349 352 355" y="306" fill="#ef71a9">+%o+</text><text x="364 367 370 373" y="306" fill="#fb97c4">*o+*</text><text x="214 217 262 265 271 274 277 298 301 304 310 313 334 337 340 355 376 382" y="310" fill="#ffb6d8">#ooo*%%%#x*+%ooo%o</text><text x="220 361 364 367 370 373" y="310" fill="#fa8ebe">+%+oo%</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259" y="310" fill="#f782b6">#%#oxx**+o%o#</text><text x="268" y="310" fill="#c04780">*</text><text x="280" y="310" fill="#ca5089">*</text><text x="283 286 289 292 319 322 325 328 331 379" y="310" fill="#8e2e5e">ox##*%##*o</text><text x="295" y="310" fill="#fa92c1">o</text><text x="307" y="310" fill="#ffa8d0">%</text><text x="316" y="310" fill="#ed6fa7">o</text><text x="343 346 349" y="310" fill="#e0639c">+%o</text><text x="352" y="310" fill="#ef71a9">*</text><text x="358" y="310" fill="#ffb2d6">o</text><text x="211 214 217 268 271 280 301 304 307 331 334 337 349 352 376 382" y="314" fill="#ffb6d8">**o%%%#x%x%***##</text><text x="220" y="314" fill="#ffa8d0">%</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262" y="314" fill="#f67ab0">+%*ooxo++xox#o</text><text x="265" y="314" fill="#f782b6">#</text><text x="274 283 286 289 292 295 313 316 319 322 325 328" y="314" fill="#8e2e5e">+%%#+%*++**%</text><text x="277 379" y="314" fill="#a4386d">+*</text><text x="298" y="314" fill="#fc9bc7">x</text><text x="310" y="314" fill="#ca5089">x</text><text x="340" y="314" fill="#e0639c">*</text><text x="343 346" y="314" fill="#dc6098">*+</text><text x="355 358 361 364 367 370 373" y="314" fill="#fa8ebe">%xxxx*+</text><text x="214 217 220 274 277 283 328 334 346 376 382" y="318" fill="#ffb6d8">#*x*%ox#x+#</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="318" fill="#ef71a9">#o*xo*x#+++oo#**</text><text x="271 331 343 349" y="318" fill="#ffa8d0">*x%+</text><text x="280" y="318" fill="#ed6fa7">#</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322" y="318" fill="#8e2e5e">#%#%+#x%%*o+o</text><text x="325" y="318" fill="#a4386d">o</text><text x="337" y="318" fill="#fb97c4">x</text><text x="340" y="318" fill="#cc528b">x</text><text x="352 355 358 361 364 367 370 373" y="318" fill="#f782b6">%x*#++#*</text><text x="379" y="318" fill="#ca5089">x</text><text x="214 220 280 283 286 322 325 331 340 343 376 382" y="322" fill="#ffb6d8">o++%+#+%o+%+</text><text x="217" y="322" fill="#ffb2d6">+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="322" fill="#dc6098">%%x%*ox%x#*+%%#xox</text><text x="277" y="322" fill="#fb97c4">o</text><text x="289 292 295 298 301 304 307 310 313 316 319" y="322" fill="#8e2e5e">%o%+o*o#+*#</text><text x="328" y="322" fill="#b64078">+</text><text x="334 337" y="322" fill="#ffa8d0">+#</text><text x="346 349 352 355 358 361 364 367 370 373" y="322" fill="#f782b6">%+#+xxx%%+</text><text x="379" y="322" fill="#fc9bc7">*</text><text x="214 223 289 292 295 298 301 313 316 319 328 331 334 337 376 379" y="326" fill="#ffb6d8">##%x*o*+**%#*o*o</text><text x="217 220 286" y="326" fill="#ffa8d0">#*+</text><text x="226" y="326" fill="#f989bb">o</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283" y="326" fill="#cc528b">x++**++oox%x++oxxxo</text><text x="304 322" y="326" fill="#fea3cc">xo</text><text x="307 310" y="326" fill="#fa92c1">oo</text><text x="325" y="326" fill="#8e2e5e">o</text><text x="340 343 346 349 352 355 358 361 364 367 370 373" y="326" fill="#f67ab0">x%ox#x+*#o#+</text><text x="214 217 226 229 316 325 328 376 379" y="330" fill="#ffb6d8">%*#++x##o</text><text x="220 223" y="330" fill="#fa8ebe">**</text><text x="232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="330" fill="#c24982">#ox+%#%*xo*o%#*o#+o#x*</text><text x="298" y="330" fill="#d65a93">*</text><text x="301" y="330" fill="#f67db3">o</text><text x="304 307 310 313" y="330" fill="#fb97c4">*x+%</text><text x="319" y="330" fill="#ca5089">o</text><text x="322" y="330" fill="#fa92c1">*</text><text x="331" y="330" fill="#fd9fca">x</text><text x="334 337 340 343 346 349 352 355 358 361 364 367 370 373" y="330" fill="#f576ae">xxo*o+%#x+*#+x</text><text x="217 232 313 316 319 322 376" y="334" fill="#ffb6d8">+*%+o*o</text><text x="220 223 226" y="334" fill="#f98bbc">*+*</text><text x="229 235" y="334" fill="#ffa8d0">+*</text><text x="238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307" y="334" fill="#b13e75">xoo%xoo#xxoooox+*+%%#o##</text><text x="310" y="334" fill="#fea3cc">+</text><text x="325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="334" fill="#ef71a9">*#%#%#ox%o*+*x##</text><text x="373" y="334" fill="#fa8ebe">%</text><text x="217 235 238 241 307 310 373 376" y="338" fill="#ffb6d8">o%%#x#++</text><text x="220 223 226 229 232" y="338" fill="#f782b6">*o#x#</text><text x="244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301" y="338" fill="#ad3c72">%*+oxx%*#oxo+xxo++#*</text><text x="304" y="338" fill="#e4679f">+</text><text x="313" y="338" fill="#ffb2d6">x</text><text x="316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="338" fill="#e668a1">+**#*xx+##*%oo#%#xx</text><text x="217 244 247 250 301 304 373" y="342" fill="#ffb6d8">**%*+++</text><text x="220 241" y="342" fill="#ffa8d0">ox</text><text x="223 226 229 232 235 238" y="342" fill="#f782b6">+%x%*#</text><text x="253" y="342" fill="#d0558e">o</text><text x="256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="342" fill="#a6396e">x%+x*%*#++x+%*</text><text x="298" y="342" fill="#fea3cc">%</text><text x="307" y="342" fill="#e96ca4">x</text><text x="310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="342" fill="#dc6098">oo+#o**+*%ooxx+o*#+%x</text><text x="217 220 253 256 259 262 265 268 271 295 298 370 373" y="346" fill="#ffb6d8">#*%x##o#oo+%+</text><text x="223 226 229 232 235 238 241 244 247" y="346" fill="#ef71a9">ox++%x#+o</text><text x="250" y="346" fill="#fb97c4">o</text><text x="274" y="346" fill="#d45991">#</text><text x="277 280 283 286 289" y="346" fill="#9b3467">%x+o#</text><text x="292" y="346" fill="#ffa8d0">#</text><text x="301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367" y="346" fill="#dc6098">%*#*%x%+o%#%##%##x%%*x*</text><text x="220 274 277 280 283 289 292 370" y="350" fill="#ffb6d8">*+#oo%+%</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265" y="350" fill="#e668a1">o+%oxxo%xx#o#xo</text><text x="268" y="350" fill="#ef71a9">*</text><text x="271" y="350" fill="#fb97c4">+</text><text x="286" y="350" fill="#fea3cc">%</text><text x="295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364" y="350" fill="#cc528b">%o##o%x%*+o%o##*#ox+x*xo</text><text x="367" y="350" fill="#d65a93">x</text><text x="220 283 286 367 370" y="354" fill="#ffb6d8">#%#+#</text><text x="223" y="354" fill="#ef71a9">*</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280" y="354" fill="#e0639c">*x#*+++o%%ox##x#oox</text><text x="289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364" y="354" fill="#c84e87">%oo++o+o#%#*#*%*+%ox++xx%o</text><text x="220 280 364 367" y="358" fill="#ffb6d8">x*%+</text><text x="223 277" y="358" fill="#ffa8d0">+*</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="358" fill="#dc6098">*%*ox+%+x#%++oo*#</text><text x="283" y="358" fill="#e96ca4">#</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="358" fill="#c24982">x*o#x%+x*x+x+*o%o#++##*#x%</text><text x="223 274 277 364" y="362" fill="#ffb6d8">+*x%</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271" y="362" fill="#cc528b">%xo+*o%*x*ox%#o+</text><text x="280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358" y="362" fill="#b8417a">**%+#%+%%o%*x**%oox*%xx*+o%</text><text x="361" y="362" fill="#f886b9">#</text><text x="223 271 361" y="366" fill="#ffb6d8">#**</text><text x="226 358" y="366" fill="#da5e96">o%</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="366" fill="#c84e87">#*x**%+xoxo+#*</text><text x="274" y="366" fill="#ffb2d6">+</text><text x="277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="366" fill="#b13e75">#+*#x#*%+++++o#x*%o%#x+%*%o</text><text x="223 226 268 358" y="370" fill="#ffb6d8">x+x*</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265" y="370" fill="#b8417a">#ox#x%o**+*o%</text><text x="271" y="370" fill="#fc9bc7">+</text><text x="274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352" y="370" fill="#ad3c72">#%o%o%x*#%+o*+oox#o#+xo%o+#</text><text x="355" y="370" fill="#d65a93">x</text><text x="226 229 265 355" y="374" fill="#ffb6d8">xx+%</text><text x="232 235 238 241 244 247 250 253 256 259 262" y="374" fill="#b13e75">o#*xo++x%#*</text><text x="268" y="374" fill="#fea3cc">+</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349" y="374" fill="#ad3c72">%%o*#o*%%+%%%%+#+++++%ox#x#</text><text x="352" y="374" fill="#fa92c1">+</text><text x="229 232 262 265 349 352" y="378" fill="#ffb6d8">%oo+%x</text><text x="235 238 241 244 247 250 253 256 259" y="378" fill="#ad3c72">#o**x***+</text><text x="268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346" y="378" fill="#a6396e">o*+++x#+#*x+#+ox%*#+%+#%ox%</text><text x="232 235 262 346 349" y="382" fill="#ffb6d8">##ox+</text><text x="238 241 244 247 250 253 256" y="382" fill="#ad3c72">++#x+++</text><text x="259" y="382" fill="#f578af">%</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340" y="382" fill="#9b3467">xx#++xox*ox*xx#x+%x*#o%*%+</text><text x="343" y="382" fill="#a6396e">*</text><text x="235 238 259 343" y="386" fill="#ffb6d8">%*o%</text><text x="241 262" y="386" fill="#b13e75">%%</text><text x="244 247 250 253 256" y="386" fill="#a6396e">x*%*+</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337" y="386" fill="#9b3467">+%o*+++*xoo#o#+#+*ox###++</text><text x="340" y="386" fill="#fea3cc">+</text><text x="241 244 259 262 337 340" y="390" fill="#ffb6d8">+o+o#%</text><text x="247 250 253 256" y="390" fill="#9b3467">#+#%</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="390" fill="#943162">oxo*x+%*%%*o+oxo*##%%%x</text><text x="334" y="390" fill="#c04780">*</text><text x="244 247 250 262 265 331 334" y="394" fill="#ffb6d8">#*xoxx+</text><text x="253 256 259 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325" y="394" fill="#943162">++*#o****%*#o*o#*o+#++</text><text x="268" y="394" fill="#bc447d">%</text><text x="328" y="394" fill="#9f366a">#</text><text x="250 253 256 268 271 325 328" y="398" fill="#ffb6d8">o+o++ox</text><text x="259" y="398" fill="#fa92c1">x</text><text x="262 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319" y="398" fill="#943162">o**o%ox#o%x*x+**</text><text x="265" y="398" fill="#ab3b71">*</text><text x="274" y="398" fill="#ca5089">#</text><text x="322" y="398" fill="#e4679f">%</text><text x="259 262 265 268 274 277 280 316 319 322" y="402" fill="#ffb6d8">o*#oo+o#xo</text><text x="271" y="402" fill="#fa92c1">o</text><text x="283" y="402" fill="#f781b5">o</text><text x="286 289 292 295 298 301 304 307 310" y="402" fill="#8e2e5e">#%%%#x##o</text><text x="313" y="402" fill="#f884b7">*</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313" y="406" fill="#ffb6d8">***+#o%o%%xoo%*</text></g><g id="red1"><g transform="translate(140 185) scale(1 1.15)"><path d="M77 119 Q70 81 108 78 Q119 47 153 61 Q175 38 197 64 Q231 57 235 94 Q254 108 227 147 Q201 185 161 189 Q101 186 77 119Z" fill="#b15277" stroke="none" stroke-width="3" stroke-linejoin="round"/></g><text x="307 310 313 316 319" y="242" fill="#fff4f9">#+**o</text><text x="301 304 322 325 328" y="246" fill="#fff4f9">+xx+%</text><text x="307" y="246" fill="#f294b3">%</text><text x="310 313 316" y="246" fill="#d46b90">+**</text><text x="319" y="246" fill="#ea87a8">o</text><text x="265 268 271 274 277 280 283 286 295 298 328 331" y="250" fill="#fff4f9">+xo%#ox**%o#</text><text x="301 304 307 310 313 316 319 322 325" y="250" fill="#d46b90">*#+%%#*%x</text><text x="259 262 289 292 295 334" y="254" fill="#fff4f9">+o#+#%</text><text x="265" y="254" fill="#e681a3">#</text><text x="268 271 274 277 280 283 298 301 304 307 310 313 316 319 322 325 328" y="254" fill="#d46b90">o#%*+**%xo++**#+#</text><text x="286" y="254" fill="#ffe8ef">x</text><text x="331" y="254" fill="#ffeef4">*</text><text x="253 256 337 340 343 346 349 352 355 358" y="258" fill="#fff4f9">+xo*++#*##</text><text x="259" y="258" fill="#ef91b0">#</text><text x="262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="258" fill="#d46b90">##o*%xxx*%%#%+o*o%xoxx*o</text><text x="334" y="258" fill="#ffd6e1">x</text><text x="253 289 292 295 298 301 361 364" y="262" fill="#fff4f9">%x#+*#x*</text><text x="256 259 262 265 268 271 274 277 280 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="262" fill="#d46b90">x##+#xx+*%+*o%+*x%#o*o**#x</text><text x="283" y="262" fill="#f294b3">x</text><text x="286" y="262" fill="#ffe8ef">+</text><text x="304 358" y="262" fill="#fba4c0">%x</text><text x="250 274 277 280 283 286 304 307 310 364 367" y="266" fill="#fff4f9">***##%+%o#+</text><text x="253" y="266" fill="#ffbbd0">o</text><text x="256 259 262 265 268 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="266" fill="#d46b90">x%*ooo+#+%*%xxxoxoxxo</text><text x="271" y="266" fill="#de7498">%</text><text x="289 292 298 301" y="266" fill="#ffeef4">#xo%</text><text x="295" y="266" fill="#ffecf2">+</text><text x="313" y="266" fill="#ffd0dc">%</text><text x="247 250 268 271 313 316 340 343 346 367 370" y="270" fill="#fff4f9">%#o*xxx%#*%</text><text x="253 256 259 322 325 328 331 334 355 358 361 364" y="270" fill="#d46b90">o#x%+***o+o*</text><text x="262" y="270" fill="#ea87a8">+</text><text x="265" y="270" fill="#ffe2eb">#</text><text x="274 337" y="270" fill="#ffeef4">xo</text><text x="277 280 283 286 289 292 295 298 301 304 307 310" y="270" fill="#ffe6ed">+#+o*oo*##xx</text><text x="319" y="270" fill="#ffdae4">o</text><text x="349" y="270" fill="#ffd6e1">#</text><text x="352" y="270" fill="#de7498">#</text><text x="238 241 244 247 253 256 259 262 289 292 295 298 301 304 307 310 313 316 319 322 337 340 349 352 355 358 370" y="274" fill="#fff4f9">#*ooxoxo**%#o*#o+*x%*o%**x*</text><text x="250" y="274" fill="#ef91b0">*</text><text x="265 343 346" y="274" fill="#ffeef4">o#o</text><text x="268 271 274 277 280 283 286" y="274" fill="#ffdde7">+%#+%*x</text><text x="325 328 331 334 361 364 367" y="274" fill="#d46b90">ooo#+%x</text><text x="229 232 235 247 250 283 286 316 319 322 340 361 364 373" y="278" fill="#fff4f9">x#xo+**oxoo+%*</text><text x="238" y="278" fill="#ffdae4">x</text><text x="241 244" y="278" fill="#de7498">%*</text><text x="253 343 346 349 352 355" y="278" fill="#ffecf2">o###%%</text><text x="256 259 262 265 268 271 274 277" y="278" fill="#ffd1dd">%o+*o#ox</text><text x="280" y="278" fill="#ffd7e2">+</text><text x="289" y="278" fill="#ffd6e1">*</text><text x="292 295 298 301 304 307 310 328 331 334 367" y="278" fill="#d46b90">#o#%##+#%#+</text><text x="313" y="278" fill="#fda7c3">%</text><text x="325" y="278" fill="#ffafc8">*</text><text x="337" y="278" fill="#f294b3">o</text><text x="358" y="278" fill="#ffeef4">*</text><text x="370" y="278" fill="#ffe2eb">*</text><text x="223 226 244 280 325 340 364 367 373" y="282" fill="#fff4f9">%o%%x%%+#</text><text x="229" y="282" fill="#ffe2eb">#</text><text x="232 235 238 286 289 292 295 298 301 304 307 310 313 316 319 331 334 337 370" y="282" fill="#d46b90">o+%**x+%+%+#*#xo*+o</text><text x="241" y="282" fill="#ffeef4">x</text><text x="247" y="282" fill="#ffd7e2">+</text><text x="250 253 256 259 262 265 268 271 274" y="282" fill="#ffc9d8">xox%%+%x#</text><text x="277 346 349 352 355 358 361" y="282" fill="#ffe6ed">##o+##*</text><text x="283" y="282" fill="#e681a3">*</text><text x="322" y="282" fill="#ffd6e1">+</text><text x="328" y="282" fill="#ffdae4">#</text><text x="343" y="282" fill="#ffecf2">x</text><text x="220 223 238 241 277 295 298 301 304 307 310 313 328 331 343 367 370 373" y="286" fill="#fff4f9">#******x+o*x**+x*%</text><text x="226 229 232 235 280 283 286 289 319 322 325 334 337" y="286" fill="#d46b90">+x+*o*#o%%%++</text><text x="244 247 250 253 256 259 262 265 268 271" y="286" fill="#ffbcd0">#%%#+*o#o#</text><text x="274" y="286" fill="#ffc3d4">+</text><text x="292" y="286" fill="#f294b3">*</text><text x="316" y="286" fill="#ffeef4">*</text><text x="340" y="286" fill="#ffc8d7">x</text><text x="346 349 352 355 358 361 364" y="286" fill="#ffe0e9">+o**%%o</text><text x="220 238 274 292 316 319 331 343 370 373 376" y="290" fill="#fff4f9">o#%o*x#x++%</text><text x="223 226 229 232 280 283 286 322 325 328 337 340" y="290" fill="#d46b90">oox+%x*+xx#*</text><text x="235" y="290" fill="#fda7c3">+</text><text x="241 244 247 250 253 256 259 262 265 268 271" y="290" fill="#ffb4cb">#*oxx+x%*x#</text><text x="277" y="290" fill="#ffd6e1">+</text><text x="289" y="290" fill="#ffc8d7">#</text><text x="295 298 301 304 307 310 313" y="290" fill="#ffdde7">o#x#+%#</text><text x="334" y="290" fill="#ffe2eb">x</text><text x="346 349 352 355 358 361 364 367" y="290" fill="#ffd7e2">+%o*oxo*</text><text x="217 235 238 241 244 274 289 319 322 334 343 370 373 376" y="294" fill="#fff4f9">%xo**o#+ooxoo*</text><text x="220" y="294" fill="#fda7c3">+</text><text x="223 226 229 277 280 283 286 325 328 331 340" y="294" fill="#d46b90">*+#+x+oxx*+</text><text x="232" y="294" fill="#ffd6e1">%</text><text x="247 367" y="294" fill="#ffeef4">#o</text><text x="250 253 256 259 262 265 268 271" y="294" fill="#fea9c5">*+*%%o#o</text><text x="292 295 307 310 313 316" y="294" fill="#ffcfdb">#x%%##</text><text x="298" y="294" fill="#ffdde7">o</text><text x="301 304" y="294" fill="#ffe6ed">x+</text><text x="337" y="294" fill="#de7498">*</text><text x="346 349 352 355 358 361 364" y="294" fill="#ffd7e2">o*xo**o</text><text x="217 226 229 232 247 250 253 274 289 292 295 298 307 310 313 322 337 343 367 373 379" y="298" fill="#fff4f9">o##%#%x#+%x*ox#%x+++o</text><text x="220 223 277 280 283 325 328 331 340" y="298" fill="#d46b90">xo#+o+#*x</text><text x="235 238 241 244 370" y="298" fill="#ffecf2">x+#%x</text><text x="256 259 262 265 268 271" y="298" fill="#f396b5">#x%*+%</text><text x="286" y="298" fill="#ffbbd0">#</text><text x="301" y="298" fill="#ffe2eb">*</text><text x="304 364" y="298" fill="#ffeef4">*#</text><text x="316" y="298" fill="#ffbcd0">*</text><text x="319" y="298" fill="#ffd4df">%</text><text x="334 376" y="298" fill="#ffcedb">%o</text><text x="346 349 352 355 358 361" y="298" fill="#ffcfdb">#x***+</text><text x="214 217 223 256 274 289 313 322 337 343 361 364 376 382" y="302" fill="#fff4f9">#+xxox%o+*%xo*</text><text x="220" y="302" fill="#ffcedb">o</text><text x="226 286 319 373" y="302" fill="#ffeef4">%+ox</text><text x="229 232 235 238 241 244 247 250 367 370" y="302" fill="#ffe6ed">*xxo#oxo#%</text><text x="253" y="302" fill="#ffecf2">x</text><text x="259 310" y="302" fill="#ffe2eb">#x</text><text x="262 265 268 271" y="302" fill="#f093b1">#*x*</text><text x="277 280 283 292 295 298 301 304 307 325 328 331 334" y="302" fill="#d46b90">+#***xx+#*xx#</text><text x="316" y="302" fill="#fca6c1">o</text><text x="340" y="302" fill="#ffdae4">x</text><text x="346 349 352 355 358" y="302" fill="#ffc9d8">*%*%%</text><text x="379" y="302" fill="#ffd6e1">x</text><text x="214 217 220 259 262 274 307 310 316 319 337 340 358 361 376 382" y="306" fill="#fff4f9">+%xx*#*xo**x#*x#</text><text x="223 226 229 232 235 238 241 244 247 250 253 256" y="306" fill="#ffdde7">*ox+oo%*o#x+</text><text x="265 268 271" y="306" fill="#e783a5">#x#</text><text x="277" y="306" fill="#ffd0dc">o</text><text x="280 283 286 289 292 295 298 301 304 322 325 328 331 334 379" y="306" fill="#d46b90">**%+*o+*%#%o*+%</text><text x="313" y="306" fill="#ed8dad">x</text><text x="343" y="306" fill="#ffd7e2">#</text><text x="346 349 352 355" y="306" fill="#ffc9d8">o#xx</text><text x="364 367 370 373" y="306" fill="#ffe6ed">o++%</text><text x="214 217 262 265 271 274 277 298 301 304 310 313 334 337 340 355 358 376 382" y="310" fill="#fff4f9">+++++#xooooxo+o#*oo</text><text x="220 361 364 367 370 373" y="310" fill="#ffdde7">%#ooxx</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259" y="310" fill="#ffd7e2">o++++*x+*x%%o</text><text x="268" y="310" fill="#fba4c0">%</text><text x="280" y="310" fill="#f294b3">#</text><text x="283 286 289 292 319 322 325 328 331 379" y="310" fill="#d46b90">#+%#++*oo*</text><text x="295" y="310" fill="#ffd6e1">+</text><text x="307" y="310" fill="#ffeef4">o</text><text x="316" y="310" fill="#ffbbd0">%</text><text x="343 346 349" y="310" fill="#ffbcd0">%o#</text><text x="352" y="310" fill="#ffcbd9">%</text><text x="211 214 217 268 271 280 301 304 307 331 334 337 349 352 376 382" y="314" fill="#fff4f9">xo#xx%%+%*#*x%o*</text><text x="220" y="314" fill="#ffecf2">x</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262" y="314" fill="#ffcfdb">+#%#%#o**+#+#+</text><text x="265" y="314" fill="#ffd1dd">x</text><text x="274 283 286 289 292 295 313 316 319 322 325 328" y="314" fill="#d46b90">xoo%*%xx#*+o</text><text x="277 379" y="314" fill="#e681a3">*#</text><text x="298" y="314" fill="#ffe2eb">*</text><text x="310" y="314" fill="#f294b3">*</text><text x="340 343 346" y="314" fill="#ffbcd0">oo*</text><text x="355" y="314" fill="#ffdde7">*</text><text x="358 361 364 367 370 373" y="314" fill="#ffd7e2">#**x+#</text><text x="214 217 220 274 277 283 328 334 346 376 382" y="318" fill="#fff4f9">%o*o#%xx*xo</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="318" fill="#ffc9d8">*xxo%+*o%o#*+%ox</text><text x="271" y="318" fill="#ffe6ed">#</text><text x="280" y="318" fill="#ffbbd0">x</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322" y="318" fill="#d46b90">##%*+%xo+x+%x</text><text x="325" y="318" fill="#de7498">%</text><text x="331 349" y="318" fill="#ffeef4">*#</text><text x="337" y="318" fill="#ffdde7">*</text><text x="340" y="318" fill="#ffb0c9">x</text><text x="343" y="318" fill="#ffecf2">o</text><text x="352 355 358 361 364 367 370 373" y="318" fill="#ffd7e2">xxx%+o**</text><text x="379" y="318" fill="#f294b3">x</text><text x="214 217 220 280 283 286 322 325 331 340 343 376 382" y="322" fill="#fff4f9">x#+%x%#%ox##+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="322" fill="#ffbcd0">#xoxx*%%#x%+oo**#+</text><text x="277" y="322" fill="#ffdde7">%</text><text x="289 292 295 298 301 304 307 310 313 316 319" y="322" fill="#d46b90">%+o%oxox#xo</text><text x="328" y="322" fill="#ef91b0">+</text><text x="334 337" y="322" fill="#ffecf2">o%</text><text x="346 349 352 355 358 361 364 367 370 373" y="322" fill="#ffd1dd">#*oo+oox#+</text><text x="379" y="322" fill="#ffe2eb">o</text><text x="214 223 289 292 295 298 301 313 316 319 328 331 334 337 376 379" y="326" fill="#fff4f9">%o%o**##oo++ox+x</text><text x="217" y="326" fill="#ffecf2">o</text><text x="220" y="326" fill="#ffe6ed">+</text><text x="226" y="326" fill="#ffd4df">x</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283" y="326" fill="#ffb4cb">x*%*o*+%#*o%oxxx+%o</text><text x="286" y="326" fill="#ffeef4">+</text><text x="304" y="326" fill="#ffe2eb">o</text><text x="307 310" y="326" fill="#ffdae4">o#</text><text x="322" y="326" fill="#ffe8ef">#</text><text x="325" y="326" fill="#d46b90">#</text><text x="340 343 346 349 352 355 358 361 364 367 370 373" y="326" fill="#ffcfdb">++x++*+o#o*+</text><text x="214 217 226 229 316 325 328 376 379" y="330" fill="#fff4f9">#x++#o+x%</text><text x="220 223" y="330" fill="#ffdde7">%%</text><text x="232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="330" fill="#fea9c5">#o#+xoo#*+%#++o**o%ox#</text><text x="298" y="330" fill="#ffb0c9">*</text><text x="301" y="330" fill="#ffd1dd">x</text><text x="304" y="330" fill="#ffe2eb">x</text><text x="307 310 313 331" y="330" fill="#ffe6ed">+x%*</text><text x="319" y="330" fill="#fba4c0">x</text><text x="322" y="330" fill="#ffd6e1">#</text><text x="334 337 340 343 346 349 352 355 358 361 364 367 370 373" y="330" fill="#ffc9d8">#x+o**#xx%***x</text><text x="217 232 313 316 319 322 376" y="334" fill="#fff4f9">%+#o*+%</text><text x="220 223 226" y="334" fill="#ffd7e2">*%#</text><text x="229 235" y="334" fill="#ffeef4">+#</text><text x="238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307" y="334" fill="#f69cb9">%#**+#x#+xo+o%%#*%+o+%o%</text><text x="310" y="334" fill="#ffe6ed">x</text><text x="325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="334" fill="#ffc9d8">*x%#+xo#x+#**+**</text><text x="373" y="334" fill="#ffdde7">+</text><text x="217 235 238 241 307 310 313 373 376" y="338" fill="#fff4f9">#o#o#x%#*</text><text x="220 223 226 229 232" y="338" fill="#ffd7e2">+x%%#</text><text x="244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301" y="338" fill="#f396b5">*x%#xx%+*xx*%#**%+*#</text><text x="304" y="338" fill="#ffbfd2">o</text><text x="316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="338" fill="#ffc3d4">#+***+#xo*xo%o*+++#</text><text x="217 244 247 250 301 304 373" y="342" fill="#fff4f9">o+oox##</text><text x="220" y="342" fill="#ffe6ed">x</text><text x="223 226 229 232 235 238" y="342" fill="#ffcfdb">+%*ooo</text><text x="241 298" y="342" fill="#ffecf2">x%</text><text x="253" y="342" fill="#ffb3ca">*</text><text x="256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="342" fill="#ed8dad">oo**x+x**+ooxx</text><text x="307" y="342" fill="#ffc3d4">o</text><text x="310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="342" fill="#ffbcd0">+oox%xo*###*xxo+*o%+%</text><text x="217 220 253 256 259 262 265 268 271 295 298 370 373" y="346" fill="#fff4f9">o%ox%xo*+%o%#</text><text x="223 226 229 232 235 238 241 244 247" y="346" fill="#ffc9d8">xo#*x%+%*</text><text x="250" y="346" fill="#ffe0e9">*</text><text x="274" y="346" fill="#ffb3ca">+</text><text x="277 280 283 286 289" y="346" fill="#e47ea0">*+%*x</text><text x="292" y="346" fill="#ffeef4">%</text><text x="301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367" y="346" fill="#ffbcd0">#o*xx+##ox%+#*x*oo*x%%%</text><text x="220 274 277 280 283 289 292 370" y="350" fill="#fff4f9">##*+*x#+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265" y="350" fill="#ffc6d6">+o##%#o%o%*x*%#</text><text x="268" y="350" fill="#ffc9d8">*</text><text x="271" y="350" fill="#ffe6ed">o</text><text x="286" y="350" fill="#ffecf2">x</text><text x="295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364" y="350" fill="#ffb0c9">%+*+xxo*xx#x#*o#+#+*o*o#</text><text x="367" y="350" fill="#ffb6cd">o</text><text x="220 283 286 367 370" y="354" fill="#fff4f9">xx*oo</text><text x="223" y="354" fill="#ffc3d4">x</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280" y="354" fill="#ffbcd0">#%*++oxx%*#%*#x*%%#</text><text x="289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364" y="354" fill="#ffb0c9">oo*%ox*xxxox+*%%x%*#*+*o#%</text><text x="220 280 364 367" y="358" fill="#fff4f9">+%%x</text><text x="223 277" y="358" fill="#ffecf2">*+</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="358" fill="#ffbcd0">*x%%+x*#+o#+*%x**</text><text x="283" y="358" fill="#ffc3d4">x</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="358" fill="#fea9c5">%+o%x#o%#xx%*o+oo%+%+%+%#+</text><text x="223 274 277 364" y="362" fill="#fff4f9">#%#*</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271" y="362" fill="#ffb0c9">++o*+#xx%x++#*o*</text><text x="280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358" y="362" fill="#fca6c1">+#x*xo+%##*oox%x*oo+*#*###o</text><text x="361" y="362" fill="#ffd4df">#</text><text x="223 271 274 361" y="366" fill="#fff4f9">%o*%</text><text x="226 358" y="366" fill="#ffb9ce">*#</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="366" fill="#ffb0c9">x#xoo##*%#+o#%</text><text x="277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="366" fill="#f396b5">o+%%+*#%*x*x#++#*oxxo%*%**#</text><text x="223 226 268 358" y="370" fill="#fff4f9">+o%#</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265" y="370" fill="#fca6c1">o%#oxoo%x#x#%</text><text x="271" y="370" fill="#ffe6ed">+</text><text x="274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352" y="370" fill="#f396b5">xxoxo%#%#+x%%*o%+*o%xoo*+*o</text><text x="355" y="370" fill="#ffb9ce">x</text><text x="226 229 265 355" y="374" fill="#fff4f9">#**+</text><text x="232 235 238 241 244 247 250 253 256 259 262" y="374" fill="#f396b5">o+o*x+xx++o</text><text x="268" y="374" fill="#ffe6ed">+</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349" y="374" fill="#f093b1">*#x+x+x*#xxo+**+*#x+ox*%x+o</text><text x="352" y="374" fill="#ffdae4">+</text><text x="229 232 262 265 349 352" y="378" fill="#fff4f9">oxo*%%</text><text x="235 238 241 244 247 250 253 256 259" y="378" fill="#f396b5">xxx#++x*o</text><text x="268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346" y="378" fill="#ed8dad">%+#%*+x++o+#ooo*ox***#oxo#%</text><text x="232 235 262 346 349" y="382" fill="#fff4f9">+%+#%</text><text x="238 241 244 247 250 253 256" y="382" fill="#f093b1">+oo#%+%</text><text x="259" y="382" fill="#ffc8d7">x</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340" y="382" fill="#e783a5">xo++oo+x%##%%*x%*ox*#*x**%</text><text x="343" y="382" fill="#ed8dad">%</text><text x="235 238 259 343" y="386" fill="#fff4f9">%x%#</text><text x="241" y="386" fill="#ef91b0">x</text><text x="244 247 250 253 256 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337" y="386" fill="#e783a5">*%*o+%++#o#o*#oo+*x##*+xxooo#*</text><text x="262" y="386" fill="#f59ab8">*</text><text x="340" y="386" fill="#ffecf2">+</text><text x="241 244 259 262 337 340" y="390" fill="#fff4f9">*x%#o#</text><text x="247 250 253 256" y="390" fill="#e783a5">%+%+</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="390" fill="#e27a9d">oox#xx+o%ox*#xo*o*oxxx*</text><text x="334" y="390" fill="#f59ab8">%</text><text x="244 247 250 262 265 331 334" y="394" fill="#fff4f9">%++#%%*</text><text x="253 256 259 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325" y="394" fill="#e27a9d">*%++x+x*%o*#++o%+x%%**</text><text x="268" y="394" fill="#f59ab8">x</text><text x="328" y="394" fill="#e47ea0">o</text><text x="250 253 256 268 271 325 328" y="398" fill="#fff4f9">x*x%##o</text><text x="259" y="398" fill="#ffe0e9">#</text><text x="262" y="398" fill="#e27a9d">*</text><text x="265" y="398" fill="#ea87a8">*</text><text x="274" y="398" fill="#fda7c3">#</text><text x="277 280 283 286 289 292 295 298 301 304 307 310 313 316 319" y="398" fill="#d46b90">%x*o#xo#*+#o+ox</text><text x="322" y="398" fill="#ffbbd0">*</text><text x="259 262 265 268 274 277 280 316 319 322" y="402" fill="#fff4f9">#++o*%%##*</text><text x="271" y="402" fill="#ffdae4">+</text><text x="283 313" y="402" fill="#ffcedb">o+</text><text x="286 289 292 295 298 301 304 307 310" y="402" fill="#d46b90">x%+%oxo%+</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313" y="406" fill="#fff4f9">%o*+xo%ooo%#o+x</text></g><g id="red2"><g transform="translate(140 185) scale(1 1.15)"><path d="M77 119 Q70 81 108 78 Q119 47 153 61 Q175 38 197 64 Q231 57 235 94 Q254 108 227 147 Q201 185 161 189 Q101 186 77 119Z" fill="#892a56" stroke="none" stroke-width="3" stroke-linejoin="round"/></g><text x="307 310 313 316 319" y="242" fill="#ffd2e5">%ooo#</text><text x="301 304 322 325 328" y="246" fill="#ffd2e5">+o#%o</text><text x="307" y="246" fill="#d86495">#</text><text x="310 313 316" y="246" fill="#a33b6a">o##</text><text x="319" y="246" fill="#cc578b">%</text><text x="265 268 271 274 277 280 283 286 295 298 328 331" y="250" fill="#ffd2e5">*%*o#***+#xo</text><text x="301" y="250" fill="#ae4373">+</text><text x="304 307 310 313 316 319 322 325" y="250" fill="#a33b6a">+o*xx#o#</text><text x="259 262 289 292 295 334" y="254" fill="#ffd2e5">+o+*+x</text><text x="265" y="254" fill="#c65286">%</text><text x="268 271 274 277 280 283 298 301 304 307 310 313 316 319 322 325 328" y="254" fill="#a33b6a">x*+%%%+oo%#*o*#%o</text><text x="286" y="254" fill="#ffc0da">+</text><text x="331" y="254" fill="#ffc5dd">*</text><text x="253 256 337 340 343 346 349 352 355 358" y="258" fill="#ffd2e5">#%*#x#%x**</text><text x="259" y="258" fill="#cf5b8e">+</text><text x="262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="258" fill="#a33b6a">%x%o+x*%+*%%###x%%#xx%+x</text><text x="334" y="258" fill="#fea8c9">x</text><text x="253 289 292 295 298 361 364" y="262" fill="#ffd2e5">o#x#+%+</text><text x="256" y="262" fill="#ae4373">o</text><text x="259 262 265 268 271 274 277 280 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="262" fill="#a33b6a">%o+xo%+o+#o#+*xox+x#**x+%</text><text x="283" y="262" fill="#d86495">+</text><text x="286" y="262" fill="#ffc0da">#</text><text x="301" y="262" fill="#ffcee2">#</text><text x="304 358" y="262" fill="#dd6a9a">+o</text><text x="250 274 277 280 283 304 307 310 367" y="266" fill="#ffd2e5">o%x+o#+*#</text><text x="253" y="266" fill="#f98ab3">+</text><text x="256 259 262 265 268 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="266" fill="#a33b6a">xx**%xox++oo%+o#o#++x</text><text x="271" y="266" fill="#b54779">x</text><text x="286 301 364" y="266" fill="#ffcee2">%x*</text><text x="289 292 295 298" y="266" fill="#ffc5dd">o+%+</text><text x="313" y="266" fill="#fea5c7">%</text><text x="247 250 268 271 313 316 340 343 346 367 370" y="270" fill="#ffd2e5">#oox#xx%ox+</text><text x="253 256 259 322 325 328 331 334 355 358 361 364" y="270" fill="#a33b6a">*+****xoo*#%</text><text x="262" y="270" fill="#c65286">o</text><text x="265" y="270" fill="#ffc0da">o</text><text x="274 337" y="270" fill="#ffc5dd">o%</text><text x="277 280 283 286 289 292 295 298 301 304 307 310" y="270" fill="#ffbcd7">%*x*xxxxoo%*</text><text x="319" y="270" fill="#feb0cf">x</text><text x="349" y="270" fill="#fea8c9">#</text><text x="352" y="270" fill="#b54779">*</text><text x="238 241 244 247 253 256 259 262 292 295 298 301 304 307 310 313 316 319 322 337 349 352 355 358 370" y="274" fill="#ffd2e5">*%+x%%%x+o#oo#%ooo*o+x%*#</text><text x="250" y="274" fill="#cc578b">#</text><text x="265 343" y="274" fill="#ffc5dd">+%</text><text x="268 271 274 277 280 283 286" y="274" fill="#feb1d0">****%+o</text><text x="289 340 346" y="274" fill="#ffcee2">*+x</text><text x="325 328 331 334 364 367" y="274" fill="#a33b6a">##x*o#</text><text x="361" y="274" fill="#ae4373">+</text><text x="229 232 235 247 250 283 286 316 319 322 340 361 364 373" y="278" fill="#ffd2e5">%#x%o##**x##xo</text><text x="238" y="278" fill="#feb0cf">#</text><text x="241 244" y="278" fill="#b54779">+%</text><text x="253 343 346 349 352 355 358" y="278" fill="#ffc5dd">#+o#%%+</text><text x="256 259 262 265 268 271 274 277" y="278" fill="#fea6c8">o%#+x%xx</text><text x="280" y="278" fill="#feb1d0">x</text><text x="289" y="278" fill="#fea8c9">o</text><text x="292 295 298 301 304 307 310 328 331 334 367" y="278" fill="#a33b6a">x+%+**#x*x%</text><text x="313" y="278" fill="#e877a4">%</text><text x="325" y="278" fill="#f686b0">%</text><text x="337" y="278" fill="#d86495">*</text><text x="370" y="278" fill="#ffb4d2">%</text><text x="223 226 244 280 325 340 364 367 373" y="282" fill="#ffd2e5">#+*oxo#xo</text><text x="229" y="282" fill="#ffb4d2">#</text><text x="232 235 238 286 289 292 295 298 301 304 307 310 313 316 319 331 334 337 370" y="282" fill="#a33b6a">%##x#o*+*xoo%++x%*#</text><text x="241 277 343" y="282" fill="#ffc5dd">x%#</text><text x="247" y="282" fill="#feb1d0">o</text><text x="250 253 256 259 262 265 268 271 274" y="282" fill="#fd9bc0">+o%+o%#xx</text><text x="283" y="282" fill="#ba4a7c">*</text><text x="322" y="282" fill="#fea8c9">+</text><text x="328" y="282" fill="#feb0cf">+</text><text x="346 349 352 355 358 361" y="282" fill="#ffbcd7">o#o#++</text><text x="220 223 241 277 295 298 301 304 307 310 313 328 343 367 370 373" y="286" fill="#ffd2e5">xo%++o+%+#x%***o</text><text x="226 229 232 235 280 283 286 289 319 322 325 334 337" y="286" fill="#a33b6a">+oox*%*oxox*%</text><text x="238 316 331" y="286" fill="#ffcee2">*+#</text><text x="244 247 250 253 256 259 262 265 268 271" y="286" fill="#fc90b8">**++xo***o</text><text x="274" y="286" fill="#fd98be">+</text><text x="292" y="286" fill="#d86495">+</text><text x="340" y="286" fill="#fd99bf">o</text><text x="346 349 352 355 358 361 364" y="286" fill="#ffb8d5">+xo**+%</text><text x="220 238 274 292 319 331 343 370 373 376" y="290" fill="#ffd2e5">%x#%+##*o*</text><text x="223 226 229 232 280 283 286 322 325 328 337 340" y="290" fill="#a33b6a">*#%+x*#+xx+#</text><text x="235" y="290" fill="#e877a4">o</text><text x="241 244 247 250 253 256 259 262 265 268 271" y="290" fill="#ef7eaa">%+x#o+xoo*+</text><text x="277" y="290" fill="#feb0cf">o</text><text x="289" y="290" fill="#fd99bf">o</text><text x="295" y="290" fill="#ffb8d5">o</text><text x="298 301 304 307 310 313 346 349 352 355 358 361 364 367" y="290" fill="#feb1d0">x*#x#%x+#oo#+o</text><text x="316" y="290" fill="#ffcee2">%</text><text x="334" y="290" fill="#ffc0da">%</text><text x="217 235 238 241 244 274 289 319 334 343 370 373 376" y="294" fill="#ffd2e5">**xo#x#oo*x##</text><text x="220" y="294" fill="#e877a4">#</text><text x="223 226 229 277 280 283 286 325 328 331 340" y="294" fill="#a33b6a">#x%#%x%*x#o</text><text x="232" y="294" fill="#fea8c9">x</text><text x="247 301 367" y="294" fill="#ffc5dd">+*%</text><text x="250 253 256 259 262 265 268 271" y="294" fill="#e775a3">+x%x#xoo</text><text x="292 295 307 310 313 316" y="294" fill="#fda2c5">o%++o+</text><text x="298 346 349 352 355 358 361 364" y="294" fill="#feb1d0">##*++o*x</text><text x="304" y="294" fill="#ffbcd7">+</text><text x="322" y="294" fill="#ffcee2">#</text><text x="337" y="294" fill="#b54779">%</text><text x="217 226 229 232 250 253 274 289 292 295 298 307 310 313 322 337 343 367 373 379" y="298" fill="#ffd2e5">+***ox%%oo*+%+x%#x#+</text><text x="220 223 277 280 283 325 328 331" y="298" fill="#a33b6a">#x%*oox*</text><text x="235 238 241 244 364 370" y="298" fill="#ffc5dd">oxo*#+</text><text x="247 304" y="298" fill="#ffcee2">o*</text><text x="256 259 262 265 268 271" y="298" fill="#d66294">+x*x+#</text><text x="286" y="298" fill="#f686b0">#</text><text x="301" y="298" fill="#ffc0da">%</text><text x="316" y="298" fill="#fb8bb5">#</text><text x="319" y="298" fill="#feadcd">*</text><text x="334" y="298" fill="#fea5c7">x</text><text x="340" y="298" fill="#ae4373">x</text><text x="346 349 352 355 358 361" y="298" fill="#fda2c5">#%%*%#</text><text x="376" y="298" fill="#fda1c4">o</text><text x="214 217 223 256 274 289 313 322 337 343 364 376 382" y="302" fill="#ffd2e5">%+o#o##+o#o+x</text><text x="220" y="302" fill="#fda1c4">*</text><text x="226 253 286 319 367 370 373" y="302" fill="#ffc5dd">##%#*+o</text><text x="229 232 235 238 241 244 247 250" y="302" fill="#ffbcd7">%++%%#%#</text><text x="259" y="302" fill="#ffb7d4">o</text><text x="262 265 268 271" y="302" fill="#ce598c">#o%+</text><text x="277 280 283 292 295 298 301 304 307 325 328 331 334" y="302" fill="#a33b6a">##*xx%#%o+**+</text><text x="310" y="302" fill="#ffb4d2">+</text><text x="316" y="302" fill="#de6c9b">*</text><text x="340" y="302" fill="#feb0cf">x</text><text x="346 349 352 355 358" y="302" fill="#fd9bc0">x%%x+</text><text x="361" y="302" fill="#ffcee2">o</text><text x="379" y="302" fill="#fea8c9">*</text><text x="214 217 220 259 262 274 307 310 316 319 337 340 358 361 376 382" y="306" fill="#ffd2e5">#*+o#ox%*+*x+%+%</text><text x="223 226 229 232 235 238 241 244 247 250 253 256" y="306" fill="#feb1d0">#+%x*%+%oo%#</text><text x="265 268 271" y="306" fill="#c85487">+#*</text><text x="277" y="306" fill="#fea5c7">o</text><text x="280 283 286 289 292 295 298 301 304 322 325 328 331 334 379" y="306" fill="#a33b6a">#++xx%%xxxo#o++</text><text x="313" y="306" fill="#ce598c">+</text><text x="343" y="306" fill="#feadcd">o</text><text x="346 349 352 355" y="306" fill="#fd9bc0">x%#*</text><text x="364 367 370 373" y="306" fill="#ffbcd7">%%ox</text><text x="214 217 265 271 274 277 298 301 304 310 313 334 337 340 355 376 382" y="310" fill="#ffd2e5">o+#o#+++*o*%oo+#x</text><text x="220 223 226 229 232 235 238 241 244 247 250 253 256 259" y="310" fill="#feb1d0">o%x%+***%**x%o</text><text x="262 358" y="310" fill="#ffcee2">%+</text><text x="268" y="310" fill="#e26f9e">+</text><text x="280" y="310" fill="#d86495">o</text><text x="283 286 289 292 319 322 325 328 331 379" y="310" fill="#a33b6a">%%#x*o#+*#</text><text x="295" y="310" fill="#feb0cf">x</text><text x="307" y="310" fill="#ffc5dd">*</text><text x="316" y="310" fill="#f98ab3">*</text><text x="343 346 349" y="310" fill="#fc90b8">%%#</text><text x="352" y="310" fill="#fda2c5">o</text><text x="361 364 367 370 373" y="310" fill="#ffb8d5">%#xox</text><text x="211 214 217 268 271 280 301 304 307 331 334 337 349 352 376 382" y="314" fill="#ffd2e5">+#%x##%o#o%x**%%</text><text x="220" y="314" fill="#ffc5dd">+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262" y="314" fill="#fda2c5">+o+%##*oo#o*++</text><text x="265" y="314" fill="#fea6c8">#</text><text x="274 286 289 292 295 313 316 319 322 325 328" y="314" fill="#a33b6a">oo%x%**%*+%</text><text x="277 379" y="314" fill="#c65286">#*</text><text x="283" y="314" fill="#ae4373">o</text><text x="298" y="314" fill="#ffb4d2">x</text><text x="310" y="314" fill="#d86495">+</text><text x="340 343 346" y="314" fill="#fb8bb5">o#%</text><text x="355 358 361 364 367 370 373" y="314" fill="#feb1d0">%%%#oxo</text><text x="214 217 220 274 277 283 328 334 346 376 382" y="318" fill="#ffd2e5">%*x+%%++#*+</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="318" fill="#fd9bc0">%xo%xoxoxoo#*x%o</text><text x="271 331 343" y="318" fill="#ffc5dd">o*%</text><text x="280" y="318" fill="#f98ab3">o</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322" y="318" fill="#a33b6a">+*#**++**#ox*</text><text x="325" y="318" fill="#ba4a7c">x</text><text x="337" y="318" fill="#ffb4d2">#</text><text x="340" y="318" fill="#ef7eaa">+</text><text x="349" y="318" fill="#ffcee2">%</text><text x="352 355 358 361 364 367 370 373" y="318" fill="#feb1d0">oo#o##x#</text><text x="379" y="318" fill="#d86495">%</text><text x="214 220 280 283 286 322 325 331 340 343 376 382" y="322" fill="#ffd2e5">+*%%+**o+*%+</text><text x="217" y="322" fill="#ffcee2">%</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="322" fill="#fc90b8">%x%+x*%o+o#+%*xoo+</text><text x="277" y="322" fill="#ffb4d2">%</text><text x="289 292 295 298 301 304 307 310 313 316 319" y="322" fill="#a33b6a">x+oxx#x+***</text><text x="328" y="322" fill="#cf5b8e">x</text><text x="334 337" y="322" fill="#ffc5dd">#x</text><text x="346 349 352 355 358 361 364 367 370 373" y="322" fill="#fea6c8">oo++%#+x#x</text><text x="379" y="322" fill="#ffc0da">+</text><text x="214 223 289 292 295 298 301 313 316 319 328 331 334 337 376 379" y="326" fill="#ffd2e5">#o#x*%#*+x+o+#+x</text><text x="217 220 286" y="326" fill="#ffc5dd">xx#</text><text x="226" y="326" fill="#feadcd">#</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283" y="326" fill="#ef7eaa">o#ox+*o#%*#+o####+%</text><text x="304 322" y="326" fill="#ffc0da">#%</text><text x="307 310" y="326" fill="#feb0cf">+*</text><text x="325" y="326" fill="#a33b6a">*</text><text x="340 343 346 349 352 355 358 361 364 367 370 373" y="326" fill="#fda2c5">%oo%*o*+ooxo</text><text x="214 217 226 229 316 325 328 376 379" y="330" fill="#ffd2e5">*+#%#%+*+</text><text x="220 223" y="330" fill="#feb1d0">xo</text><text x="232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="330" fill="#e775a3">x%o*%+%#o#o*#+#x%%+*#%</text><text x="298" y="330" fill="#ef7eaa">*</text><text x="301" y="330" fill="#fda2c5">*</text><text x="304" y="330" fill="#ffb4d2">o</text><text x="307 310 313" y="330" fill="#ffb7d4">x%o</text><text x="319" y="330" fill="#e877a4">#</text><text x="322" y="330" fill="#fea8c9">#</text><text x="331" y="330" fill="#ffc5dd">x</text><text x="334 337 340 343 346 349 352 355 358 361 364 367 370 373" y="330" fill="#fd9bc0">+#+oo+xox#%xoo</text><text x="217 232 313 316 319 322 376" y="334" fill="#ffd2e5">o++%#x+</text><text x="220 223 226 373" y="334" fill="#feb1d0">**x%</text><text x="229 235 310" y="334" fill="#ffc5dd">#+*</text><text x="238 241 244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307" y="334" fill="#de6c9b">+++%ox%+x###x%+o%#*oooo%</text><text x="325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="334" fill="#fd9bc0">#*##+#o+ooo##%+%</text><text x="217 235 238 241 307 310 373 376" y="338" fill="#ffd2e5">%x*%+%x#</text><text x="220" y="338" fill="#feb1d0">%</text><text x="223 226 229 232" y="338" fill="#fea9ca">ooo*</text><text x="244 247 250 253 256 259 262 265 268 271 274 277 280 283 286 289 292 295 298 301" y="338" fill="#d15d8f">+#*ox%%+#o#+#*ooxo#x</text><text x="304" y="338" fill="#fb8bb5">*</text><text x="313" y="338" fill="#ffcee2">o</text><text x="316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="338" fill="#fd98be">+#+*ox#xx#o#%##+%#*</text><text x="217 244 247 250 301 304 373" y="342" fill="#ffd2e5">#+##x%#</text><text x="220 241 298" y="342" fill="#ffc5dd">*#*</text><text x="223 226 229 232 235 238" y="342" fill="#fda2c5">%xx#*o</text><text x="253" y="342" fill="#f282ad">+</text><text x="256 259 262 265 268 271 274 277 280 283 286 289 292 295" y="342" fill="#ce598c">#%*#**o%*x#%%*</text><text x="307" y="342" fill="#fd98be">+</text><text x="310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367 370" y="342" fill="#fc90b8">x+o+*#**x%xoo%*oo#o%o</text><text x="217 271 373" y="346" fill="#ffcee2">x%x</text><text x="220 253 256 259 262 265 268 295 298 370" y="346" fill="#ffd2e5">x*ooxo##o*</text><text x="223 226 229 232 235 238 241 244 247" y="346" fill="#fd9bc0">xxx*oo#*+</text><text x="250" y="346" fill="#ffb8d5">o</text><text x="274" y="346" fill="#f282ad">#</text><text x="277 280 283 286 289" y="346" fill="#c85487">*x%xo</text><text x="292" y="346" fill="#ffc5dd">*</text><text x="301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367" y="346" fill="#fb8bb5">*%+#%%%#x+x+**%%#o%xx%o</text><text x="220 274 277 280 283 289 370" y="350" fill="#ffd2e5">%#o*#%o</text><text x="223 226 229 232 235 238 241 244 247 250 253 256 259 262 265" y="350" fill="#fd98be">+*+%*o*x%o#+%**</text><text x="268" y="350" fill="#fd9bc0">x</text><text x="271" y="350" fill="#ffbcd7">#</text><text x="286" y="350" fill="#ffc0da">o</text><text x="292" y="350" fill="#ffcee2">o</text><text x="295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364 367" y="350" fill="#ef7eaa">x**xxox#+#+**#o%+%+%##+x+</text><text x="220 283 286 367 370" y="354" fill="#ffd2e5">*%+#*</text><text x="223" y="354" fill="#fd98be">x</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274 277 280" y="354" fill="#fc90b8">%+xxxox#++%x#%#++%x</text><text x="289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361 364" y="354" fill="#ef7eaa">*o#o*+###*#*xoxx%*%%+%%#+*</text><text x="220 280 367" y="358" fill="#ffd2e5">##%</text><text x="223 277" y="358" fill="#ffc5dd">*#</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271 274" y="358" fill="#fb8bb5">x%+#x***o%%*x+##o</text><text x="283" y="358" fill="#fc93ba">#</text><text x="286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358 361" y="358" fill="#e775a3">+**+*xooo#%o***%xx*+o%#oo*</text><text x="364" y="358" fill="#ffcee2">o</text><text x="223 274 277 364" y="362" fill="#ffd2e5">#+++</text><text x="226 229 232 235 238 241 244 247 250 253 256 259 262 265 268 271" y="362" fill="#ef7eaa">xo#+o*xx#%+o*o+o</text><text x="280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355 358" y="362" fill="#de6c9b">x++ooo+o*%*x*+##%*#oxx%%*x+</text><text x="361" y="362" fill="#feadcd">#</text><text x="223 271 361" y="366" fill="#ffd2e5">*##</text><text x="226 358" y="366" fill="#fb8bb5">+x</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265 268" y="366" fill="#ef7eaa">+++*#o+%x#*#xx</text><text x="274" y="366" fill="#ffcee2">%</text><text x="277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352 355" y="366" fill="#d66294">**x%*%x*%%%x#%%#+oxxoo%x%*#</text><text x="223 226 268 358" y="370" fill="#ffd2e5">+*#*</text><text x="229 232 235 238 241 244 247 250 253 256 259 262 265" y="370" fill="#de6c9b">x+#x%oox#o*#x</text><text x="271" y="370" fill="#ffc0da">+</text><text x="274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349 352" y="370" fill="#d66294">%+%#%#o+##%#x%#ox+xx*x#x%#*</text><text x="355" y="370" fill="#f788b2">o</text><text x="226 229 265 355" y="374" fill="#ffd2e5">x%o+</text><text x="232 235 238 241 244 247 250 253 256 259 262" y="374" fill="#d66294">x++o*+*#%#x</text><text x="268" y="374" fill="#ffc5dd">%</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346 349" y="374" fill="#ce598c">xx#ox%#+#xo**x#*%x+%ox%xooo</text><text x="352" y="374" fill="#feadcd">+</text><text x="229 232 262 265 349 352" y="378" fill="#ffd2e5">+*o%#x</text><text x="235 238 241 244 247 250 253 256 259" y="378" fill="#d66294">#o*%#o+x#</text><text x="268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343 346" y="378" fill="#ce598c">#%xo*x*%+%o#*%*+oo*+o+#x#*o</text><text x="232 235 262 346 349" y="382" fill="#ffd2e5">%*oo%</text><text x="238 241 244 247 250 253 256" y="382" fill="#ce598c">%%%oox*</text><text x="259" y="382" fill="#fd9ec2">+</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337 340 343" y="382" fill="#c85487">+**x*oo%o*o%**%#**x#%*#%+#+</text><text x="235 238 259 343" y="386" fill="#ffd2e5">%*x+</text><text x="241" y="386" fill="#d15d8f">+</text><text x="244 247 250 253 256 265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331 334 337" y="386" fill="#c85487">%*x+#o++##x%+**#+o*o#%*#**++#+</text><text x="262" y="386" fill="#d46092">*</text><text x="340" y="386" fill="#ffc5dd">x</text><text x="241 244 259 262 337 340" y="390" fill="#ffd2e5">**+xx#</text><text x="247 250 253 256" y="390" fill="#c85487">o%x%</text><text x="265 268 271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325 328 331" y="390" fill="#c14f82">#***%ox+**o%+##o#%#oxxx</text><text x="334" y="390" fill="#e26f9e">x</text><text x="244 247 250 262 265 331 334" y="394" fill="#ffd2e5">+**oo#*</text><text x="253 256 259 328" y="394" fill="#c14f82">#%x#</text><text x="268" y="394" fill="#d46092">*</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313 316 319 322 325" y="394" fill="#bc4c7e">%*+o*%x###ox#ox%xx*</text><text x="250 253 256 268 271 325 328" y="398" fill="#ffd2e5">%##o*x%</text><text x="259" y="398" fill="#ffb4d2">*</text><text x="262" y="398" fill="#bc4c7e">o</text><text x="265" y="398" fill="#cc578b">+</text><text x="274" y="398" fill="#ed7ca9">+</text><text x="277 280 283 286 289 292 295 298 301 304 307 310 313 316 319" y="398" fill="#aa4070">#x*oo*+%%#%%x+*</text><text x="322" y="398" fill="#fc8fb7">x</text><text x="259 262 265 268 274 277 280 316 319 322" y="402" fill="#ffd2e5">o#o%oo##%x</text><text x="271" y="402" fill="#feb0cf">o</text><text x="283" y="402" fill="#fda1c4">+</text><text x="286 289 292 295 298 301 304 307 310" y="402" fill="#aa4070">###xx+%%%</text><text x="313" y="402" fill="#fea5c7">#</text><text x="271 274 277 280 283 286 289 292 295 298 301 304 307 310 313" y="406" fill="#ffd2e5">o#*%#*+o*+x%%+x</text></g></defs><text fill="#689c83" x="137.0 139.1 141.1 143.2 145.3 147.3 149.4 151.4 153.5 155.6 157.6 159.7 161.8 163.8 165.9 167.9 170.0 172.1 174.1 176.2 178.3 180.3 182.4 184.5 186.5 188.6 190.6 192.7 194.8 196.8 198.9 201.0 203.0 205.1 207.1 209.2 211.3 213.3 215.4 217.5" y="194 197 200 203 206 209 212 215 218 221 224 227 230 233 236 239 242 245 248 251 254 257 260 263 266 269 272 275 278 281 284 287 290 293 296 299 302 305 308 311" font-size="5">o*xox*++x++oxoxo+ox*xo+xxxx+*+xoo++ox*xo</text><text fill="#689c83" x="219.5 221.6 223.7 225.7 227.8 229.8 231.9 234.0 236.0 238.1 240.2 242.2 244.3 246.3 248.4 250.5 252.5 254.6 256.7 258.7 260.8 262.9 264.9 267.0 269.0 271.1 273.2 275.2 277.3 279.4 281.4 283.5 285.5 287.6 289.7 291.7 293.8 295.9 297.9 300.0" y="314 317 320 323 326 329 332 335 338 341 344 347 350 353 356 359 362 365 368 371 374 377 380 383 386 389 392 395 398 401 404 407 410 413 416 419 422 425 428 431" font-size="5">+x*o+xoxoooo+x*+o*ox*x*oxoo+x*+x*xoooo+x</text><text fill="#689c83" x="302.1 304.1 306.2 308.2 310.3 312.4 314.4 316.5 318.6 320.6 322.7 324.7 326.8 328.9 330.9" y="434 437 440 443 446 449 452 455 458 461 464 467 470 473 476" font-size="5">*ooxxxox**ox*ox</text><text fill="#b7dc9e" x="140.0 142.1 144.1 146.2 148.3 150.3 152.4 154.4 156.5 158.6 160.6 162.7 164.8 166.8 168.9 170.9 173.0 175.1 177.1 179.2 181.3 183.3 185.4 187.5 189.5 191.6 193.6 195.7 197.8 199.8 201.9 204.0 206.0 208.1 210.1 212.2 214.3 216.3 218.4 220.5" y="194 197 200 203 206 209 212 215 218 221 224 227 230 233 236 239 242 245 248 251 254 257 260 263 266 269 272 275 278 281 284 287 290 293 296 299 302 305 308 311" font-size="5">xxox+*o++**ox+***x+xxxxo++oxo***+oxo**oo</text><text fill="#b7dc9e" x="222.5 224.6 226.7 228.7 230.8 232.8 234.9 237.0 239.0 241.1 243.2 245.2 247.3 249.3 251.4 253.5 255.5 257.6 259.7 261.7 263.8 265.9 267.9 270.0 272.0 274.1 276.2 278.2 280.3 282.4 284.4 286.5 288.5 290.6 292.7 294.7 296.8 298.9 300.9 303.0" y="314 317 320 323 326 329 332 335 338 341 344 347 350 353 356 359 362 365 368 371 374 377 380 383 386 389 392 395 398 401 404 407 410 413 416 419 422 425 428 431" font-size="5">o*ooooo*+o++*o*+++*x+x*oxo+++xx+++o*xox+</text><text fill="#b7dc9e" x="305.1 307.1 309.2 311.2 313.3 315.4 317.4 319.5 321.6 323.6 325.7 327.7 329.8 331.9 333.9" y="434 437 440 443 446 449 452 455 458 461 464 467 470 473 476" font-size="5">+ox+x*+ox+x*oox</text><text fill="#689c83" x="459.0 456.9 454.9 452.8 450.7 448.7 446.6 444.6 442.5 440.4 438.4 436.3 434.2 432.2 430.1 428.1 426.0 423.9 421.9 419.8 417.7 415.7 413.6 411.5 409.5 407.4 405.4 403.3 401.2 399.2 397.1 395.0 393.0 390.9 388.9 386.8 384.7 382.7 380.6 378.5" y="194 197 200 203 206 209 212 215 218 221 224 227 230 233 236 239 242 245 248 251 254 257 260 263 266 269 272 275 278 281 284 287 290 293 296 299 302 305 308 311" font-size="5">xxoxoooo+o++x+o*+x*+o**x+o*++x+x+o*+*+x+</text><text fill="#689c83" x="376.5 374.4 372.3 370.3 368.2 366.2 364.1 362.0 360.0 357.9 355.8 353.8 351.7 349.7 347.6 345.5 343.5 341.4 339.3 337.3 335.2 333.1 331.1 329.0 327.0 324.9 322.8 320.8 318.7 316.6 314.6 312.5 310.5 308.4 306.3 304.3 302.2 300.1 298.1 296.0" y="314 317 320 323 326 329 332 335 338 341 344 347 350 353 356 359 362 365 368 371 374 377 380 383 386 389 392 395 398 401 404 407 410 413 416 419 422 425 428 431" font-size="5">ox*xx+o+**xo*+*xx**+++oo+o+*oo*o*ox+o*o+</text><text fill="#689c83" x="293.9 291.9 289.8 287.8 285.7 283.6 281.6 279.5 277.4 275.4 273.3 271.3 269.2 267.1 265.1" y="434 437 440 443 446 449 452 455 458 461 464 467 470 473 476" font-size="5">xx*o++o*x*ox***</text><text fill="#b7dc9e" x="462.0 459.9 457.9 455.8 453.7 451.7 449.6 447.6 445.5 443.4 441.4 439.3 437.2 435.2 433.1 431.1 429.0 426.9 424.9 422.8 420.7 418.7 416.6 414.5 412.5 410.4 408.4 406.3 404.2 402.2 400.1 398.0 396.0 393.9 391.9 389.8 387.7 385.7 383.6 381.5" y="194 197 200 203 206 209 212 215 218 221 224 227 230 233 236 239 242 245 248 251 254 257 260 263 266 269 272 275 278 281 284 287 290 293 296 299 302 305 308 311" font-size="5">xo*ox*x++*x+xo*+*xx+**+o+++ox+++xoo*ox+x</text><text fill="#b7dc9e" x="379.5 377.4 375.3 373.3 371.2 369.2 367.1 365.0 363.0 360.9 358.8 356.8 354.7 352.7 350.6 348.5 346.5 344.4 342.3 340.3 338.2 336.1 334.1 332.0 330.0 327.9 325.8 323.8 321.7 319.6 317.6 315.5 313.5 311.4 309.3 307.3 305.2 303.1 301.1 299.0" y="314 317 320 323 326 329 332 335 338 341 344 347 350 353 356 359 362 365 368 371 374 377 380 383 386 389 392 395 398 401 404 407 410 413 416 419 422 425 428 431" font-size="5">x++*x+*****x**oo+**+xoxo+o+o*xx+ox*o*xox</text><text fill="#b7dc9e" x="296.9 294.9 292.8 290.8 288.7 286.6 284.6 282.5 280.4 278.4 276.3 274.3 272.2 270.1 268.1" y="434 437 440 443 446 449 452 455 458 461 464 467 470 473 476" font-size="5">*+*o**xoxx*o**x</text><text fill="#689c83" x="298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0" y="99 102 105 108 111 114 117 120 123 126 129 132 135 138 141 144 147 150 153 156 159 162 165 168 171 174 177 180 183 186 189 192 195 198 201 204 207 210 213 216" font-size="5">*ooxo*x*oxooooox+o+x***+xx+o*+++ox+**oxo</text><text fill="#689c83" x="298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0" y="219 222 225 228 231 234 237 240 243 246 249 252 255 258 261 264 267 270 273 276 279 282 285 288 291 294 297 300 303 306 309 312 315 318 321 324 327 330 333 336" font-size="5">ooox+o++x+x+x*x*x++oo+++o***xx+**xxoo*o+</text><text fill="#689c83" x="298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0 298.0" y="339 342 345 348 351 354 357 360 363 366 369 372 375 378 381 384 387 390 393 396 399 402 405 408 411 414 417 420 423 426 429 432 435 438 441 444 447 450 453 456" font-size="5">+xo*xxxxoo**oxoo****++ox*+oooxox*xx*o*x+</text><text fill="#689c83" x="298.0 298.0 298.0 298.0 298.0 298.0 298.0" y="459 462 465 468 471 474 477" font-size="5">*xxoo**</text><text fill="#b7dc9e" x="301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0" y="99 102 105 108 111 114 117 120 123 126 129 132 135 138 141 144 147 150 153 156 159 162 165 168 171 174 177 180 183 186 189 192 195 198 201 204 207 210 213 216" font-size="5">+**o+o+oox++xx*oxoo*+*xx+x+*x**o+o*o+xo+</text><text fill="#b7dc9e" x="301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0" y="219 222 225 228 231 234 237 240 243 246 249 252 255 258 261 264 267 270 273 276 279 282 285 288 291 294 297 300 303 306 309 312 315 318 321 324 327 330 333 336" font-size="5">+*xoxxo****o*x+*ox**oxo+oo++xox+xo*+++xo</text><text fill="#b7dc9e" x="301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0 301.0" y="339 342 345 348 351 354 357 360 363 366 369 372 375 378 381 384 387 390 393 396 399 402 405 408 411 414 417 420 423 426 429 432 435 438 441 444 447 450 453 456" font-size="5">*+o+o**o*x**xx+xox*x*x+xx*x*o*+++**+xxxx</text><text fill="#b7dc9e" x="301.0 301.0 301.0 301.0 301.0 301.0 301.0" y="459 462 465 468 471 474 477" font-size="5">*x*+x++</text><g transform="translate(239 340) rotate(-69)"><text fill="#55967c" x="-3 -3 -3 -6 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9" y="-4 -8 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40 -40 -44 -44 -44" font-size="5">*+x+xo++xxx*xo****x+o+xox+*xox*+xoxxoxox</text><text fill="#55967c" x="-12 -15 -18 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6" y="-44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64 -64 -64 -64 -64 -68 -68" font-size="5">**++x**o*+o+o*+xxxox***x**++o++x**+x*xox</text><text fill="#55967c" x="-9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3" y="-68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -80 -84 -84 -84 -84 -84 -84 -88 -88 -88 -88 -88 -92 -92 -92 -92 -96" font-size="5">+*+xo**+o++xxxoxo*o*o*x*+x+oxo*+o+o+oo+x</text><text fill="#55967c" x="-6 -9 -12 -3 -6 -9 -3 -6 -9 -3 -6 -3" y="-96 -96 -96 -100 -100 -100 -104 -104 -104 -108 -108 -112" font-size="5">+oxo*xxo*xxx</text><text fill="#86bf90" x="3 3 3 6 3 6 9 3 6 9 12 3 6 9 12 3 6 9 12 15 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9" y="-4 -8 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40 -40 -44 -44 -44" font-size="5">*x*xx+o+xooo*++oo*x+oxox+oo*+x+ooxxoo+o*</text><text fill="#86bf90" x="12 15 18 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6" y="-44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64 -64 -64 -64 -64 -68 -68" font-size="5">+o****+xxxxx*o*+*+ox+**+ox*ox*xx+o++*o*x</text><text fill="#86bf90" x="9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 3 6 9 12 3" y="-68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -80 -84 -84 -84 -84 -84 -84 -88 -88 -88 -88 -88 -92 -92 -92 -92 -96" font-size="5">+xo*o+oxx+x+*+oo+x*o+x+*oxo*oo*o*o*+ox+o</text><text fill="#86bf90" x="6 9 12 3 6 9 3 6 9 3 6 3" y="-96 -96 -96 -100 -100 -100 -104 -104 -104 -108 -108 -112" font-size="5">oo++o*xoo*+x</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88 -92 -96 -100 -104 -108 -112 -116" font-size="5">o*x****+ox+o**x+x+xo+x+**oo+++</text></g><g transform="translate(362 339) rotate(65)"><text fill="#55967c" x="-3 -3 -6 -3 -6 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3" y="-4 -8 -8 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40 -40 -44" font-size="5">xoxo+ox+o**o**++xo*x+**+x+*+**oo+*x+*ox+</text><text fill="#55967c" x="-6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18" y="-44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64 -64 -64 -64" font-size="5">x+**x*x*o*o*ox+x+x*o**x++*++oo++xxx+o+**</text><text fill="#55967c" x="-21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3 -6 -9 -3 -6 -9" y="-64 -68 -68 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -84 -84 -84 -84 -84 -88 -88 -88 -88 -92 -92 -92 -96 -96 -96" font-size="5">oxooxo+*xo*ox+xx++*xo+x*+**xo*o*oxxoxx*o</text><text fill="#55967c" x="-3 -6 -3" y="-100 -100 -104" font-size="5">+++</text><text fill="#86bf90" x="3 3 6 3 6 3 6 9 3 6 9 12 3 6 9 12 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 3" y="-4 -8 -8 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40 -40 -44" font-size="5">****+o+ox+*o*+xxo**oxxx+*xoo*+x+o*+*x*x+</text><text fill="#86bf90" x="6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18" y="-44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64 -64 -64 -64" font-size="5">*o++x+*+o+o+*x+xxxo+**x++xx**ooxox+o*+o*</text><text fill="#86bf90" x="21 3 6 9 12 15 18 21 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 3 6 9 12 15 3 6 9 12 3 6 9 3 6 9" y="-64 -68 -68 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -84 -84 -84 -84 -84 -88 -88 -88 -88 -92 -92 -92 -96 -96 -96" font-size="5">xo+xx*+oxox+o**+xxo*+*+xx*+++x*oo+o+xoxx</text><text fill="#86bf90" x="3 6 3" y="-100 -100 -104" font-size="5">oo+</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88 -92 -96 -100 -104 -108" font-size="5">o**o*x*x*x*xox*o+*+o*+*x*x*o</text></g><g transform="translate(300 311) rotate(-28)"><text fill="#55967c" x="-3 -3 -6 -3 -6 -9 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40" font-size="5">ox**+o+xxx*xx*x+o+xxoo*+o+++***++xo++o**</text><text fill="#55967c" x="-18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9" y="-40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64" font-size="5">x*++*+ooo*o**x+++oxx++***+**xx+x*x+o+*x*</text><text fill="#55967c" x="-12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3 -6 -9 -3 -6 -3 -3" y="-64 -64 -64 -68 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -84 -84 -84 -84 -88 -88 -88 -92 -92 -96 -100" font-size="5">+++o*oox+*ox*+oxxo*x*+++o++ooxx++*ox</text><text fill="#86bf90" x="3 3 6 3 6 9 3 6 9 3 6 9 12 3 6 9 12 15 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40 -40 -40" font-size="5">*x++xo*x*oo*+xxx++++*++x*++o*xxxox**+o+x</text><text fill="#86bf90" x="18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9" y="-40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -60 -64 -64 -64" font-size="5">*+*o**xx+*+*o*+o+o**+**xo+oxxox*+**x++ox</text><text fill="#86bf90" x="12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 3 6 9 12 15 3 6 9 12 3 6 9 3 6 3 3" y="-64 -64 -64 -68 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -72 -76 -76 -76 -76 -76 -80 -80 -80 -80 -80 -84 -84 -84 -84 -88 -88 -88 -92 -92 -96 -100" font-size="5">x+*ox*x+xx*o*o+ox+o+o*x+o*x*+o+*++**</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88 -92 -96 -100" font-size="5">++o+xo*++o+xoox+++x+*o+xo+</text></g><g transform="translate(300 273) rotate(36)"><text fill="#55967c" x="-3 -3 -6 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40" font-size="5">+x**xx*x+*o+*+x*o+*o+*o*+oox*x*+*+o+x**x</text><text fill="#55967c" x="-12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -3 -6" y="-40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">+*+x**oxx*o*+*******xoo*ox*ooo+x+**xo+o+</text><text fill="#55967c" x="-9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3 -6 -9 -3 -6 -3 -6 -3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -76 -76 -76 -76 -80 -80 -80 -84 -84 -88 -88 -92" font-size="5">o*xx*oo*xx+o+*o+oo+x+xxxxo</text><text fill="#86bf90" x="3 3 6 3 6 9 3 6 9 12 3 6 9 12 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40" font-size="5">ox*x*xxx*o+*+**o**+x*+*o*o**+*ox+*xox++*</text><text fill="#86bf90" x="12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 3 6" y="-40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">+*oo+xo+o**++ox+++xx+*xo**xo+x*+o+xo*+*x</text><text fill="#86bf90" x="9 12 15 18 3 6 9 12 15 3 6 9 12 15 3 6 9 12 3 6 9 3 6 3 6 3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -76 -76 -76 -76 -80 -80 -80 -84 -84 -88 -88 -92" font-size="5">+x+ox+*+*xxxo++xx*xxxoxxx+</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88 -92" font-size="5">o**oxx+o**+*x++o+*xxx*o+</text></g><g transform="translate(280 402) rotate(-68)"><text fill="#55967c" x="-3 -3 -6 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40" font-size="5">xo++**x++*+*x****o++x+x*o+xo**++*xoo*+o*</text><text fill="#55967c" x="-12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -3 -6" y="-40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">+xo+xoo+o+x+ox*+x++++x+x*xo*+oo+o**+*+ox</text><text fill="#55967c" x="-9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3 -6 -9 -3 -6 -3 -6 -3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -76 -76 -76 -76 -80 -80 -80 -84 -84 -88 -88 -92" font-size="5">x+xo*x+o+**x*oxooox++***ox</text><text fill="#86bf90" x="3 3 6 3 6 9 3 6 9 12 3 6 9 12 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -40 -40 -40" font-size="5">o+o++xx+xoxoooxx+oxx+x*o+oo+*x+++o*+**xo</text><text fill="#86bf90" x="12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 3 6" y="-40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">*oo*xx***oo+xxxo*x*+x*+ox+***o+**ooo++x*</text><text fill="#86bf90" x="9 12 15 18 3 6 9 12 15 3 6 9 12 15 3 6 9 12 3 6 9 3 6 3 6 3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -72 -76 -76 -76 -76 -80 -80 -80 -84 -84 -88 -88 -92" font-size="5">oxo*oxx++x*xoxxxx+o*o+**+o</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88 -92" font-size="5">*o+**x+**+o*oo++xxxx*+ox</text></g><g transform="translate(322 402) rotate(63)"><text fill="#55967c" x="-3 -3 -6 -3 -6 -9 -3 -6 -9 -12 -3 -6 -9 -12 -3 -6 -9 -12 -15 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -21 -3 -6" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -36 -40 -40" font-size="5">x+++o+*+*xxx*o*x+**oo+xx+o+x+**o*+xx*+ox</text><text fill="#55967c" x="-9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -21 -3 -6 -9 -12 -15 -18 -3 -6 -9 -12 -15 -18 -3 -6" y="-40 -40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">*o+x**xxo*++ooo*x**ooo**oo*ox+o+***x++**</text><text fill="#55967c" x="-9 -12 -15 -18 -3 -6 -9 -12 -15 -3 -6 -9 -12 -3 -6 -9 -3 -6 -3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -76 -76 -76 -80 -80 -84" font-size="5">*+x+x*+xxxo*x**x+xx</text><text fill="#86bf90" x="3 3 6 3 6 9 3 6 9 12 3 6 9 12 3 6 9 12 15 3 6 9 12 15 18 3 6 9 12 15 18 3 6 9 12 15 18 21 3 6" y="-4 -8 -8 -12 -12 -12 -16 -16 -16 -16 -20 -20 -20 -20 -24 -24 -24 -24 -24 -28 -28 -28 -28 -28 -28 -32 -32 -32 -32 -32 -32 -36 -36 -36 -36 -36 -36 -36 -40 -40" font-size="5">+++xo+*+*ox**oo**++*xo*+ox****x+*ox*ooo*</text><text fill="#86bf90" x="9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 21 3 6 9 12 15 18 3 6 9 12 15 18 3 6" y="-40 -40 -40 -40 -40 -44 -44 -44 -44 -44 -44 -44 -48 -48 -48 -48 -48 -48 -48 -52 -52 -52 -52 -52 -52 -52 -56 -56 -56 -56 -56 -56 -60 -60 -60 -60 -60 -60 -64 -64" font-size="5">x*ooo*+xxx*xxox**++**o*ox*o**xoxxx*o*o*+</text><text fill="#86bf90" x="9 12 15 18 3 6 9 12 15 3 6 9 12 3 6 9 3 6 3" y="-64 -64 -64 -64 -68 -68 -68 -68 -68 -72 -72 -72 -72 -76 -76 -76 -80 -80 -84" font-size="5">*o++x*o***xo+++xo*+</text><text fill="#c2df9c" x="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" y="0 -4 -8 -12 -16 -20 -24 -28 -32 -36 -40 -44 -48 -52 -56 -60 -64 -68 -72 -76 -80 -84 -88" font-size="5">++o+***o++oxx*x+o+*+o**</text></g><g transform="translate(139 194) rotate(-25) translate(-300 -324)"><use xlink:href="#red0"/></g><g transform="translate(461 194) rotate(25) translate(-300 -324)"><use xlink:href="#red1"/></g><g transform="translate(300 99) rotate(2) translate(-300 -324)"><use xlink:href="#red2"/></g><text fill="#ffb4d0" x="300.0 299.8 299.1 298.0 296.4 294.5 292.2 289.7 286.9 284.0 281.0 277.9 274.8 271.9 269.2 266.6 264.4 262.5 261.0 259.9 259.2 259.0 259.3 260.0 261.1 262.7 264.6 266.9 269.4 272.2 275.2 278.2 281.3 284.3 287.2 290.0 292.5 294.7 296.6 298.1" y="428.0 429.4 430.7 431.9 432.8 433.5 433.9 434.2 434.1 433.9 433.3 432.6 431.6 430.4 429.1 427.6 426.1 424.4 422.8 421.1 419.5 417.9 416.5 415.2 414.1 413.2 412.5 412.0 411.8 411.9 412.2 412.7 413.5 414.5 415.6 417.0 418.4 420.0 421.7 423.3" font-size="5">*+++oxoo*oxoxxxox+*+xo*o*oxx+x+**++*oxox</text><text fill="#ffb4d0" x="299.2 299.8" y="425.0 426.6" font-size="5">ox</text><text fill="#ff8fbd" x="300.0 298.1 296.2 294.4 292.7 291.1 289.6 288.2 287.0 285.8 284.8 283.8 282.9 282.0 281.1 280.1 279.1 278.0 276.8 275.4 273.9 272.3 270.6" y="428 430 432 434 436 438 440 442 444 446 448 450 452 454 456 458 460 462 464 466 468 470 472" font-size="5">ox**oo+**+xx++x+xo+++**</text><text fill="#ffb4d0" x="300.0 300.2 300.9 302.0 303.6 305.5 307.8 310.3 313.1 316.0 319.0 322.1 325.2 328.1 330.8 333.4 335.6 337.5 339.0 340.1 340.8 341.0 340.7 340.0 338.9 337.3 335.4 333.1 330.6 327.8 324.8 321.8 318.7 315.7 312.8 310.0 307.5 305.3 303.4 301.9" y="428.0 429.4 430.7 431.9 432.8 433.5 433.9 434.2 434.1 433.9 433.3 432.6 431.6 430.4 429.1 427.6 426.1 424.4 422.8 421.1 419.5 417.9 416.5 415.2 414.1 413.2 412.5 412.0 411.8 411.9 412.2 412.7 413.5 414.5 415.6 417.0 418.4 420.0 421.7 423.3" font-size="5">+o+xoo*+ox*o*++++*+x++o*x*xox+x+*+*++++*</text><text fill="#ffb4d0" x="300.8 300.2" y="425.0 426.6" font-size="5">xo</text><text fill="#ff8fbd" x="300.0 301.9 303.8 305.6 307.3 308.9 310.4 311.8 313.0 314.2 315.2 316.2 317.1 318.0 318.9 319.9 320.9 322.0 323.2 324.6 326.1 327.7 329.4" y="428 430 432 434 436 438 440 442 444 446 448 450 452 454 456 458 460 462 464 466 468 470 472" font-size="5">*o+o+oox****++*+**++*o+</text></svg></button>
+  <h1>Happy New Year Jeni</h1>
+  <small>Crush!!!!!!</small>
+</main>
+<script>
+
+
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const button = document.getElementById('light');
+const flowers = document.getElementById('flowers');
+const greeting = document.querySelector('h1');
+const tiny = document.querySelector('small');
+const buds=Array.from(flowers.querySelectorAll('use'), use=>use.parentNode);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const random = Math.random;
+const tau = Math.PI*2;
+const clamp = x => Math.max(0,Math.min(x,1));
+function smooth(t){
+  const p=clamp(t);
+  return p*p*(3-2*p);
+}
+const burnTime=3.4;
+const interval=4.65;
+const finale=interval*4;
+const duration=finale+5.45;
+let w,h,unit,art,sky,night,rope;
+let start=null, complete=false, queued=false, show=[], extras=[];
+const motes=Array.from({length:89},()=>[random(),random(),random()*tau,random()]);
+const colors=['#f5adbf','#dfa3ae','#efd1ac','#faa8b1','#d884a2'];
+
+function gradient(x,y,r,color){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);
+  g.addColorStop(1,color+'00');
+  ctx.fillStyle=g;
+  ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+function dot(x,y,r,color){
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,tau);
+  ctx.fill();
+}
+function stroke(x,y,tx,ty,line,color){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=line;
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.lineTo(tx,ty);
+  ctx.stroke();
+}
+const glint=new Path2D('M0 -1Q.08 -.11 .72 0Q.08 .11 0 1Q-.08 .11 -.72 0Q-.08 -.11 0 -1');
+function star(x,y,r,color){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(r,r);
+  ctx.fillStyle=color;
+  ctx.fill(glint);
+  ctx.restore();
+}
+function resize(){
+  w=Math.max(1,canvas.clientWidth);
+  h=Math.max(1,canvas.clientHeight);
+  unit=Math.min(w,h,900);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineCap='round';
+  sky=ctx.createRadialGradient(w*.5,h*.39,0,w*.5,h*.44,Math.max(w,h)*.72);
+  sky.addColorStop(0,'#301b22');
+  sky.addColorStop(.55,'#170e13');
+  sky.addColorStop(1,'#0c080b');
+
+  night=ctx.createRadialGradient(w*.5,h*.42,0,w*.5,h*.42,Math.max(w,h)*.74);
+  night.addColorStop(0,'#090616');
+  night.addColorStop(.57,'#03020a');
+  night.addColorStop(1,'#010105');
+  art=flowers.getBoundingClientRect();
+  stitchYear(dpr);
+  rope=[];
+  let distance=0;
+  const count=320;
+  for(let i=0;i<=count;i++){
+    const p=i/count;
+    const x=w*.5+unit*.144*Math.sin(p*tau)*Math.sin(p*Math.PI);
+    const y=h*(.59+.41*p);
+    if(i)distance+=Math.hypot(x-rope[i-1].x,y-rope[i-1].y);
+    rope.push({x,y,distance});
+  }
+  // Space the stitches along the curves even on a wide screen.
+  const path=rope;
+  const stitches=Math.ceil(distance/(step*1.08));
+  rope=[];
+  for(let i=0,k=1;i<=stitches;i++){
+    const d=distance*(i/stitches);
+    while(k<count && path[k].distance<d) k++;
+    const a=path[k-1], b=path[k], t=(d-a.distance)/(b.distance-a.distance||1);
+    rope.push({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),distance:d});
+  }
+  drawSoon();
+}
+// The digit masks are made once, with one tiny typewriter character per stitch.
+const digits=[
+ "        444444444                        444444444                       444444444                        4444444444      ",
+ "     444330003333444                   4433333333344                  444333003333444                   44333003333344    ",
+ "    433330   43333334                44333300003333344               4333300  43333334                4433330  43333334   ",
+ "   433330     43333334              4333330    43333334             433330     43333334              4333330    43333334  ",
+ "  4333330     433333334            4333330      43333334           4333330     433333334            4333330     433333334 ",
+ " 43333330      433333334          4333330        43333334         43333330      433333334          4333330       43333330 ",
+ " 43333330      433333330         43333330        43333330         43333330      433333330          4333330      433333330 ",
+ " 43333330      433333330         43333330        433333334        43333330      433333330         43333330       43333330 ",
+ " 43333330      433333330        43333330          43333330        43333330      433333330        43333330        43333330 ",
+ " 43333330      433333330        43333330          433333334       43333330      433333330        43333330        4333330  ",
+ " 43333330      433333330        43333330          433333330       43333330      433333330        43333330         40000   ",
+ " 4333330       433333330       433333330          433333330       4333330       433333330        43333330                 ",
+ "  40000        433333330       433333330          433333330        40000        433333330       433333330                 ",
+ "              422222220        422222220          422222220                     42222220        422222220    4444444      ",
+ "              42222220         422222220          422222220                    42222220         422222220 444222222244    ",
+ "              4222220          422222220          422222220                    4222220          42222222242200222222224   ",
+ "             4222220           422222220          422222220                   4222220           422222222200  4022222224  ",
+ "            4222200            422222220          422222220                  4222220            4222222220      422222224 ",
+ "           422220              422222220          422222220                 4222200             422222220        422222224",
+ "          422200               422222220          422222220                422200               422222220        422222220",
+ "         42200                 422222220          422222220               42200                 422222220        422222220",
+ "       44200                   422222220          422222220             44200                   422222220         42222220",
+ "     44220              44     422222220          422222220           44220              44     422222220         42222220",
+ "    4222224            420      42222220          42222220           4222224            420      42222220         42222220",
+ "  4422222224444       4220      422222224         42222220         4422222224444       4220      42222220         42222220",
+ " 4222222202222244444442220       42222220         42222220        4222222202222244444442220      42222220         42222220",
+ "411111110 4111111111111110       41111110        41111110        411111110 4111111111111110       41111114       41111110 ",
+ "41111110   41111111111110         4111110        4111110         41111110   411111111111110       41111110       41111110 ",
+ "41111110   41111111111110         41111114       4111110         41111110    4111111111110         4111110       4111110  ",
+ "41111110    4111111111110          41111114     4111110          41111110    4111111111110          4111114     4111110   ",
+ "41111110     41111111110            40111114  44111100           41111110     41111111110            40111144 44111110    ",
+ " 411110       411111110               40111144111100              411110       411111110               40111141111000     ",
+ "  4000         4000000                  4000000000                 4000         4000000                  400000000        "
+];
+const thread=['#a94968','#cb6a88','#e58ba0','#f2afbb','#ffd1cb'];
+const fiber=['#87604c','#c49b78','#f2d2a4','#d6ad86','#926954'];
+const ink='*xo+#%';
+let yearWidth,step;
+const cache=document.createElement('canvas');
+function stitchYear(dpr) {
+  yearWidth=Math.min(w*.79,h*.79,570);
+  const cell=yearWidth/digits[0].length;
+  const row=cell*1.28;
+  step=Math.min(4.2,Math.max(2.7,cell));
+  cache.width=Math.ceil((yearWidth+10)*dpr);
+  cache.height=Math.ceil((digits.length*row+12)*dpr);
+  const pen=cache.getContext('2d');
+  pen.setTransform(dpr,0,0,dpr,0,0);
+  pen.font='bold '+(cell*1.75)+'px monospace';
+  pen.textAlign='center';
+  pen.textBaseline='middle';
+  digits.forEach((strip,y)=>{
+    for(let x=0;x<strip.length;x++){
+      if(strip[x]===' ')continue;
+      const index=(13*x+17*y+x*y)%ink.length;
+      pen.fillStyle=thread[Number(strip[x])];
+      pen.fillText(ink[index],5+cell*(x+.5),6+row*(y+.5));
+    }
+  });
+}
+function opening(time){
+  ctx.save();
+  ctx.globalAlpha=1-smooth((time-1.7)/1.66);
+  const tall=cache.height/cache.width*(yearWidth+10);
+  ctx.drawImage(cache,(w-yearWidth-10)/2,Math.min(h*.35, h*.59-tall/2-46)-tall/2,yearWidth+10,tall);
+  ctx.restore();
+}
+function background(clock,elapsed,time){
+  // The fuse takes the warm sky down to midnight. Bring it back with the roses.
+  const dark=smooth(elapsed/burnTime)*(1-smooth((time-finale-1.28)/2.04));
+  ctx.fillStyle=dark===1?night:sky;
+  ctx.fillRect(0,0,w,h);
+  if(dark===1)return;
+  ctx.save();
+  if(dark>0){
+    ctx.globalAlpha=dark;
+    ctx.fillStyle=night;
+    ctx.fillRect(0,0,w,h);
+  }
+  ctx.textAlign='center';
+  for(const [x,y,phase,size] of motes){
+    ctx.globalAlpha=(1-dark)*(.42+.17*Math.cos(phase+clock*1.1));
+    ctx.font=(size>.82?'10':'7')+'px monospace';
+    ctx.fillStyle=phase<3?'#dcb496':'#e89caf';
+    ctx.fillText(size>.82?'+':'·',x*w,y*h);
+  }
+  ctx.restore();
+}
+function fuse(time,clock){
+  const distance=clamp(time/burnTime)*rope[rope.length-1].distance;
+  const first=rope.findIndex(p=>p.distance>=distance);
+  const tip=rope[first];
+  ctx.save();
+  ctx.textBaseline='middle';
+  ctx.textAlign='center';
+  ctx.font='bold '+(step*1.8)+'px monospace';
+  for(let i=first;i<rope.length;i++){
+    const point=rope[i];
+    for(let j=-2;j<=2;j++){
+      const wrap=(i+j+6)%5;
+      ctx.fillStyle=fiber[wrap];
+      ctx.fillText(wrap===2?'x':wrap===1?'/':'+',point.x+j*step*.86,point.y);
+    }
+  }
+  if(time<0){
+    ctx.fillStyle='#ffdab1';
+    ctx.font='bold 12px monospace';
+    ctx.fillText('✦',tip.x,tip.y-4);
+    ctx.restore();
+    return;
+  }
+  // Two swaying tongues of flame, with lighter characters at the core.
+  const fireStep=step*1.18;
+  ctx.font='bold '+(fireStep*2.11)+'px monospace';
+  const phase=clock*10;
+  const rows=13+Math.round(1.5*Math.sin(phase));
+  const ember=['#bf6271','#f18b73','#ffb378','#ffe1ab'];
+  for(let i=0;i<rows;i++){
+    const u=i/rows;
+    const wave=Math.sin(phase*.66+i*.42)*u*2.5;
+    const radius=(1-u)*3.6+Math.sin(u*Math.PI*2)*1.1;
+    for(let j=-4;j<=4;j++){
+      const edge=Math.abs(j-wave);
+      if(edge>radius+.24)continue;
+      const depth=Math.max(0,Math.min(3,Math.floor(radius-edge)));
+      ctx.fillStyle=ember[depth];
+      ctx.fillText(ink[(i+j+12)%ink.length],tip.x+j*fireStep,tip.y-i*fireStep*1.15);
+    }
+  }
+  for(let j=0;j<12;j++){
+    const t=(clock*1.75+j*.382)%1;
+    ctx.globalAlpha=1-t;
+    ctx.fillStyle=j%2?'#f8b892':'#dc7883';
+    ctx.fillText(j%3?'+':'*',tip.x+Math.sin(j*11+t)*t*step*7,tip.y-fireStep*(4+17*t));
+  }
+  ctx.restore();
+}
+// Fine character masks define a separate spark field for each rising rocket.
+const glyphs={
+ "0": [
+  ".........#######.........",
+  ".......###########.......",
+  ".....##############......",
+  "....################.....",
+  "...##################....",
+  "...########..#########...",
+  "..########.....#######...",
+  "..#######.......#######..",
+  ".########.......#######..",
+  ".#######........#######..",
+  ".#######........########.",
+  ".#######.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  ".#######.........#######.",
+  ".#######.........#######.",
+  ".#######........########.",
+  ".#######........#######..",
+  ".########.......#######..",
+  "..#######.......#######..",
+  "..########.....#######...",
+  "...########..#########...",
+  "...##################....",
+  "....################.....",
+  ".....##############......",
+  ".......###########.......",
+  ".........#######........."
+ ],
+ "2": [
+  "......##########.........",
+  "..#################......",
+  ".####################....",
+  ".#####################...",
+  ".######################..",
+  ".######################..",
+  ".#####........##########.",
+  ".##............#########.",
+  ".#.............#########.",
+  "................########.",
+  "................########.",
+  "................########.",
+  "...............#########.",
+  "...............########..",
+  "..............#########..",
+  ".............#########...",
+  "............#########....",
+  "...........#########.....",
+  "..........#########......",
+  ".........#########.......",
+  "........#########........",
+  ".......#########.........",
+  ".....##########..........",
+  "....##########...........",
+  "...##########............",
+  "..#########..............",
+  ".##########..............",
+  ".#######################.",
+  ".#######################.",
+  ".#######################.",
+  ".#######################.",
+  ".#######################.",
+  ".#######################."
+ ],
+ "7": [
+  "#########################",
+  "#########################",
+  "#########################",
+  "#########################",
+  "#########################",
+  "########################.",
+  ".#######################.",
+  "................#######..",
+  "...............########..",
+  "...............#######...",
+  "..............########...",
+  "..............########...",
+  ".............########....",
+  ".............########....",
+  "............########.....",
+  "............########.....",
+  "...........########......",
+  "...........########......",
+  "..........########.......",
+  "..........########.......",
+  ".........#########.......",
+  ".........########........",
+  ".........########........",
+  "........########.........",
+  "........########.........",
+  ".......########..........",
+  ".......########..........",
+  "......########...........",
+  "......########...........",
+  ".....#########...........",
+  ".....########............",
+  ".....########............",
+  "....########............."
+ ],
+ "A": [
+  ".........#######.........",
+  ".........########........",
+  "........#########........",
+  "........#########........",
+  "........#########........",
+  ".......###########.......",
+  ".......###########.......",
+  ".......###########.......",
+  ".......###########.......",
+  "......######.######......",
+  "......######.######......",
+  "......######..#####......",
+  "......#####...######.....",
+  ".....######...######.....",
+  ".....######...######.....",
+  ".....######...######.....",
+  ".....#####.....######....",
+  "....######.....######....",
+  "....######.....######....",
+  "....######......#####....",
+  "...#######......######...",
+  "...###################...",
+  "...###################...",
+  "...###################...",
+  "..#####################..",
+  "..#####################..",
+  "..######.........######..",
+  "..######..........######.",
+  ".######...........######.",
+  ".######...........######.",
+  ".######...........######.",
+  ".######...........#######",
+  "######.............######"
+ ],
+ "E": [
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################.",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#######################..",
+  "#######################..",
+  "#######################..",
+  "#######################..",
+  "#######################..",
+  "#######################..",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "#########................",
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################.",
+  "########################."
+ ],
+ "H": [
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#########################",
+  "#########################",
+  "#########################",
+  "#########################",
+  "#########################",
+  "#########################",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######",
+  "#######...........#######"
+ ],
+ "N": [
+  "########..........#######",
+  "#########.........#######",
+  "#########.........#######",
+  "##########........#######",
+  "##########........#######",
+  "###########.......#######",
+  "###########.......#######",
+  "############......#######",
+  "############......#######",
+  "############......#######",
+  "#############.....#######",
+  "#############.....#######",
+  "#######.######....#######",
+  "#######.######....#######",
+  "#######..######...#######",
+  "#######..######...#######",
+  "#######...#####...#######",
+  "#######...######..#######",
+  "#######....#####..#######",
+  "#######....######.#######",
+  "#######....######.#######",
+  "#######.....#############",
+  "#######.....#############",
+  "#######......############",
+  "#######......############",
+  "#######.......###########",
+  "#######.......###########",
+  "#######........##########",
+  "#######........##########",
+  "#######........##########",
+  "#######.........#########",
+  "#######.........#########",
+  "#######..........########"
+ ],
+ "P": [
+  "#################........",
+  "###################......",
+  "#####################....",
+  "######################...",
+  "#######################..",
+  "#######################..",
+  "########.......#########.",
+  "########........########.",
+  "########........########.",
+  "########.........#######.",
+  "########.........#######.",
+  "########.........#######.",
+  "########........########.",
+  "########........########.",
+  "########.......#########.",
+  "########......#########..",
+  "#######################..",
+  "######################...",
+  "######################...",
+  "#####################....",
+  "###################......",
+  "################.........",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########.................",
+  "########................."
+ ],
+ "R": [
+  "###############..........",
+  "##################.......",
+  "###################......",
+  "####################.....",
+  "#####################....",
+  "#####################....",
+  "#######......########....",
+  "#######.......#######....",
+  "#######.......#######....",
+  "#######.......########...",
+  "#######.......#######....",
+  "#######.......#######....",
+  "#######.......#######....",
+  "#######.......#######....",
+  "#######......#######.....",
+  "####################.....",
+  "###################......",
+  "#################........",
+  "#################........",
+  "###################......",
+  "###################......",
+  "#######.....########.....",
+  "#######......########....",
+  "#######......########....",
+  "#######.......#######....",
+  "#######.......########...",
+  "#######........#######...",
+  "#######........########..",
+  "#######.........#######..",
+  "#######.........########.",
+  "#######.........########.",
+  "#######..........#######.",
+  "#######..........########"
+ ],
+ "W": [
+  "#####.....#####.....#####",
+  "#####.....#####.....#####",
+  "#####.....#####.....####.",
+  ".####.....#####.....####.",
+  ".####.....#####.....####.",
+  ".####.....#####.....####.",
+  ".####.....#####.....####.",
+  ".####....#######....####.",
+  ".####....#######...#####.",
+  ".#####...#######...#####.",
+  "..####...###.###...####..",
+  "..####...###.###...####..",
+  "..####...###.###...####..",
+  "..####...###.###...####..",
+  "..####...###.###...####..",
+  "..####..####.####..####..",
+  "..####..###...###.#####..",
+  "..#####.###...###.#####..",
+  "..#####.###...###.####...",
+  "...####.###...###.####...",
+  "...####.###...###.####...",
+  "...####.###...###.####...",
+  "...########...########...",
+  "...########...########...",
+  "...#######.....#######...",
+  "...#######.....#######...",
+  "...#######.....######....",
+  "....######.....######....",
+  "....######.....######....",
+  "....######.....######....",
+  "....######.....######....",
+  "....######.....######....",
+  "....#####.......#####...."
+ ],
+ "Y": [
+  "#######..........#######.",
+  "#######..........#######.",
+  ".#######........#######..",
+  ".#######........#######..",
+  "..#######......#######...",
+  "..#######......#######...",
+  "...#######.....######....",
+  "...#######....#######....",
+  "....#######...######.....",
+  "....#######..#######.....",
+  ".....######..######......",
+  ".....##############......",
+  "......############.......",
+  "......############.......",
+  ".......##########........",
+  ".......##########........",
+  "........########.........",
+  "........########.........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######..........",
+  ".........######.........."
+ ]
+};
+function shell(letter,at,index,count,offset,color){
+  const sparks=[];
+  glyphs[letter].forEach((row,y)=>{
+    for(let x=0;x<row.length;x++){
+      if(row[x]!== '#')continue;
+      sparks.push({
+        x:(x-12+random()-.5)/5, y:(y-16+random()-.5)/5,
+        speed:1.65+random()*.92,phase:random()*tau,
+        vx:random()-.5,vy:random()-.5,life:2.37+random()*.62
+      });
+    }
+  });
+  return {at,index,count,offset,color,sparks};
+}
+function shine(x,y,r,color,strength){
+  ctx.save();
+  ctx.globalAlpha*=strength;
+  gradient(x,y,r,color);
+  ctx.restore();
+}
+function spark(x,y,color,size=1){
+  ctx.fillStyle=color;
+  if(size>1.15){
+    ctx.fillText((Math.round(x+y)%2===0)?'+':'x',x,y);
+  }else{
+    ctx.fillRect(Math.round(x),Math.round(y),size,size);
+  }
+}
+const mix=(a,b,t)=>a+(b-a)*t;
+function shuffle(items){
+  const out=items.slice();
+  for(let i=out.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [out[j],out[i]]=[out[i],out[j]];
+  }
+  return out;
+}
+function newShow(){
+  const list=[];
+  const offsets=[[-.48,.46,-.23,-.91,.17],[-.63,.46,.1],[-.12,-.75,.1,.65],[-.75,-.11,.64,.28]];
+  ['HAPPY','NEW','YEAR','2027'].forEach((word,i)=>{
+    const palette=shuffle(colors);
+    [...word].forEach((letter,j)=>{
+      list.push(shell(letter,i*interval+j*.153,j,word.length,offsets[i][j],palette[j]));
+    });
+  });
+  return list;
+}
+// A brief core and two softer halos illuminate only the air around the burst.
+function flash(x,y,r,color,age,power=1){
+  if(age<0 || age>.72)return;
+  const halo=power*Math.exp(-6.2*age);
+  const core=power*Math.exp(-15*age);
+  const reach=r*(.78+.26*smooth(age/.18));
+  shine(x,y,reach,color,halo*.43);
+  shine(x,y,reach*.40,color,halo*.56);
+  shine(x,y,reach*.19,'#ffe9d4',core*.90);
+  ctx.save();
+  ctx.globalAlpha=clamp(core);
+  star(x,y,Math.max(4,r*.102),'#fff6e6');
+  dot(x,y,Math.max(1.35,r*.032),'#fffdeb');
+  ctx.restore();
+}
+
+// Individual launches have fixed trajectories, so each tail follows its own spark.
+function launch(x,y,p,color,dx,weight=1){
+  if(p<0 || p>1)return;
+  const dist=(1-p)**1.72;
+  const tipX=x+dx*dist, tipY=y+(h-y)*dist;
+  const radius=Math.min(19,unit*.04)*weight;
+  shine(tipX,tipY,radius,color,.34*weight);
+  ctx.save();
+  const seed=(x+y)*.7;
+  let lastX=tipX,lastY=tipY;
+  for(let j=1;j<=32;j++){
+    const back=p-j*.0065;
+    if(back<0)break;
+    const d=(1-back)**1.72;
+    const tx=x+dx*d,ty=y+(h-y)*d;
+    const v=j/32;
+    ctx.globalAlpha=(1-v)**2*.5*weight;
+    stroke(tx,ty,lastX,lastY,weight*(1.15-v*.65),j<6?'#fff0d6':color);
+    ctx.globalAlpha=(1-v)*weight;
+    spark(tx+Math.sin(j*31.7+seed+p*13)*v*1.8,ty,j<7?'#fff1e0':color);
+    if(j%3===0)spark(tx+Math.sin(j*5+p*40)*v*4,ty+1,color);
+    lastX=tx; lastY=ty;
+  }
+  ctx.globalAlpha=weight;
+  star(tipX,tipY,3.6*weight,'#ffefd0');
+  ctx.restore();
+}
+
+// Make a small bank of stars at ignition. Radius and screen position stay
+// relative to the viewport so the show can keep playing through a rotation.
+function pattern(kind,color){
+  const points=[], turn=random()*tau;
+  function point(angle,speed,light,life,tail,tint,depth=1){
+    points.push({
+      dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed*depth,
+      light,life:life*(.88+random()*.23),tail,tint,phase:random()*tau
+    });
+  }
+  function ring(n,size,jitter,life,tail,tint,light){
+    for(let i=0;i<n;i++){
+      point(turn+tau*i/n+(random()-.5)*jitter*.35,
+            size*(1+(random()-.5)*jitter),light,life,tail,i%8===2?'#fff1db':tint);
+    }
+  }
+  function ball(n,size,life,tail,tint){
+    // Project the radial velocities of a spherical shell onto the sky.
+    for(let i=0;i<n;i++){
+      const z=2*(i+.5)/n-1;
+      const speed=size*Math.sqrt(1-z*z)*(.89+.16*random());
+      point(i*2.399963+turn,speed,.55+.45*random(),life,tail*(.62+.5*random()),i%5?tint:'#fff1d9');
+    }
+  }
+  if(kind==='rings'){
+    ring(38,1,.034,1.65,.115,color,.98);
+    ring(23,.59,.038,1.42,.095,'#ffdfc1',.88);
+    ball(18,.24,.75,.06,color);
+  }else if(kind==='willow'){
+    for(let i=0;i<52;i++){
+      const a=turn+tau*i/52;
+      point(a,.58+.47*random(),.68+random()*.32,1.97,.32,i%3?color:'#ffefce',.83);
+    }
+    ball(24,.43,1.17,.1,'#ffc2ad');
+  }else if(kind==='bloom'){
+    // Five paired fans around a small centre.
+    for(let i=0;i<5;i++){
+      const a=turn+tau*i/5;
+      for(let k=-6;k<=6;k++){
+        const f=k/6;
+        point(a+f*.31,1-.52*f*f+random()*.06,.76+.21*random(),1.56,.155,
+              k%3?color:'#ffe7d4');
+      }
+    }
+    ring(19,.32,.14,1.1,.07,'#ffe3b4',.94);
+    ball(16,.21,.84,.08,'#fff5d9');
+  }else if(kind==='rays'){
+    ring(36,1,.13,1.54,.18,color,.99);
+    ring(27,.74,.06,1.28,.12,'#ffe6cc',.80);
+    ball(38,.51,1.26,.1,color);
+  }else{
+    ball(103,1,1.64,.125,color);
+    ball(38,.49,1.21,.095,'#ffd7c0');
+  }
+  return points;
+}
+function accents(){
+  // Each word gets its own arrangement. Leave space in the middle for the type.
+  const pink='#f491b1', ivory='#ffdfb8', blush='#ffc6ce', mauve='#d5b4ed';
+  const score=[
+    [[.78,.24,.21,.83,'rings',blush],[1.88,.73,.67,.98,'peony',pink],
+     [2.13,.50,.725,.61,'rings',ivory],
+     [2.59,.26,.64,.66,'rays',ivory],[3.39,.76,.19,.90,'willow',ivory]],
+    [[.91,.33,.68,.90,'bloom',pink],[1.72,.67,.19,1.02,'rays',mauve],
+     [1.96,.83,.25,.59,'peony',blush],
+     [2.46,.77,.69,.74,'rings',blush],[3.28,.26,.21,.94,'peony',blush]],
+    [[.85,.75,.20,.91,'rings',pink],[1.77,.26,.65,1.04,'willow',ivory],
+     [2.34,.30,.18,.71,'peony',mauve],[3.10,.69,.67,1,'bloom',blush],
+     [3.39,.48,.75,.65,'rings',pink]],
+    [[.76,.28,.20,.92,'rays',ivory],[1.60,.75,.66,.90,'rings',mauve],
+     [2.02,.70,.18,.88,'peony',pink],[2.35,.34,.18,.76,'bloom',ivory],
+     [2.72,.26,.67,.86,'peony',blush],
+     [3.07,.54,.70,.68,'rays',ivory],
+     [3.24,.75,.65,.95,'peony',pink],[3.49,.35,.74,.70,'rings',blush]]
+  ];
+  const events=[];
+  score.forEach((bar,idx)=>{
+    for(const [beat,u,v,scale,kind,color] of bar){
+      events.push({at:idx*interval+beat,u,v,scale,kind,color,
+        points:pattern(kind,color),sway:(random()-.5)*.12});
+    }
+  });
+  return events;
+}
+function accentBurst(b,time){
+  const a=time-b.at;
+  if(a<-.76 || a>2.25)return;
+  const radius=Math.min(w*.235,h*.135,160)*b.scale;
+  const tall=clamp((h/w-.84)*1.4);
+  const x=w*b.u, y=h*(b.v<.4 ? b.v-.057*(1-tall) : b.v+.035*(1-tall));
+  if(a<0){
+    launch(x,y,1+a/.76,b.color,w*((.5-b.u)*.32+b.sway),.65);
+    return;
+  }
+  flash(x,y,radius*1.22,b.color,a,.86);
+  const willow=b.kind==='willow';
+  const drag=willow?1.91:2.65;
+  const gravity=willow ? .37 : .129;
+  const reach=1-Math.exp(-drag*a);
+  const left=radius*.056*a;
+  const size=Math.max(.9,Math.min(1.6,radius*.015));
+  const fade=smooth((time-(finale-.20))/.64);
+  ctx.save();
+  for(const p of b.points){
+    if(a>p.life)continue;
+    const twinkle=(.82+.18*Math.cos(p.phase+16*a));
+    const alpha=(1-fade)*p.light*twinkle*(1-smooth((a/p.life-.42)/.58));
+    if(alpha<.025)continue;
+    const px=x+p.dx*radius*reach-left;
+    const py=y+radius*(p.dy*reach+gravity*a*a);
+    const segs=willow?6:3;
+    let prevX=px,prevY=py;
+    ctx.strokeStyle=p.tint;
+    ctx.lineWidth=size;
+    for(let i=1;i<=segs;i++){
+      const ago=Math.max(0,a-(p.tail*i/segs)*Math.min(1,a*3.1));
+      const spread=1-Math.exp(-drag*ago);
+      const tx=x+radius*(p.dx*spread-.056*ago);
+      const ty=y+radius*(p.dy*spread+gravity*ago*ago);
+      ctx.globalAlpha=alpha*(1-(i-.55)/segs)*.96;
+      ctx.beginPath();
+      ctx.moveTo(prevX,prevY);
+      ctx.lineTo(tx,ty);
+      ctx.stroke();
+      if(willow && Math.sin(p.phase+i*1.7+a*18)>.44){
+        ctx.globalAlpha=alpha*.68;
+        spark(tx+1.5*Math.cos(i+p.phase),ty+1,'#ffe9c2');
+      }
+      prevX=tx;prevY=ty;
+    }
+    ctx.globalAlpha=alpha*.22;
+    dot(px,py,size*1.8,p.tint);
+    ctx.globalAlpha=alpha;
+    dot(px,py,size*.93,p.phase<2?'#fff4dd':p.tint);
+    if(p.phase<.74 && twinkle>.92)star(px,py,size*2.4,'#fff0d7');
+  }
+  ctx.restore();
+}
+
+// A short necklace of sparks opens around each letter and clears as it forms.
+function coronet(x,y,age,r,color,phase){
+  if(age>.88)return;
+  ctx.save();
+  const open=1-Math.exp(-4.7*age);
+  const tail=1-Math.exp(-4.7*Math.max(0,age-.09));
+  for(let j=0;j<26;j++){
+    const angle=phase+j*tau/26;
+    const speed=r*(.83+.18*Math.cos(phase+j*1.85));
+    const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed;
+    const px=x+dx*open,py=y+dy*open+age*age*r*.25;
+    const tint=j%4===0?'#fff1dd':color;
+    const a=(1-smooth((age-.14)/.74))*(.52+.25*Math.cos(j*7+age*11));
+    ctx.globalAlpha=a*.77;
+    stroke(px,py,x+dx*tail,y+dy*tail+(age-.09)**2*r*.25,.92,tint);
+    ctx.globalAlpha=a;
+    dot(px,py,Math.min(1.12,.016*r+.51),tint);
+  }
+  ctx.restore();
+}
+function letterBurst(b,time){
+  const age=time-b.at-1.03;
+  if(age< -1.03 || age>3)return;
+  const spacing=Math.min(w/(b.count+.48),h*.31,183);
+  const x=w/2+(b.index-(b.count-1)/2)*spacing;
+  const y=h*.4+b.offset*spacing*.54;
+  if(age<0){
+    launch(x,y,1+age/1.03,b.color,(w/2-x)*.22);
+    return;
+  }
+  const scale=spacing*.102;
+  flash(x,y,spacing*.91,b.color,age);
+  coronet(x,y,age,spacing*.49,b.color,b.index*1.85+b.at);
+  shine(x,y,spacing*.55,b.color,.15*Math.exp(-age*2.2)+.052*clamp(2-age));
+  const fall=Math.max(0,age-1.69);
+  for(const p of b.sparks){
+    const spread=1-Math.exp(-age*p.speed);
+    const drift=fall*fall;
+    const dx=p.x*spread+drift*(p.vx*1.7+p.x*.13);
+    const dy=p.y*spread+drift*(p.vy*1.6+1.7);
+    const brightness=clamp((p.life-age)*1.25)*(.79+.21*Math.sin(p.phase+age*14));
+    if(brightness<.03)continue;
+    const px=x+scale*dx,py=y+scale*dy;
+    const streak=.33*Math.exp(-age*2.35);
+    ctx.globalAlpha=brightness*.5;
+    trail(px,py,px-scale*p.x*streak,py-scale*(p.y*streak+.32*fall),b.color);
+    ctx.globalAlpha=brightness;
+    spark(px,py,b.color,Math.max(1.25,scale*.19));
+    if(Math.sin(p.phase+age*9)>.73)spark(px,py,'#fff8e9');
+  }
+  ctx.globalAlpha=1;
+}
+function trail(x,y,tx,ty,color) {
+  stroke(x,y,tx,ty,1.1,color);
+}
+function finish(t){
+  const scale=art.width/600;
+  const centers=[[139,194],[300,99],[461,194]];
+  centers.forEach(([u,v],i)=>{
+    const x=art.left+u*scale,y=art.top+v*scale;
+    const age=t-1.12-i*.20;
+    // The rose artwork has its left, right and middle flowers in that order.
+    const bud=buds[[0,2,1][i]];
+    if(bud)bud.style.opacity=smooth((age-.16)/.92);
+    const color=['#dd83a0','#f7b9c8','#ed9fb7'][i];
+    if(age<0){
+      launch(x,y,1+age/1.12,color,(w/2-x)*.66);
+      return;
+    }
+    if(age>2.15)return;
+    flash(x,y,175*scale,color,age,1.0);
+    coronet(x,y,age,113*scale,color,i*.8);
+    const glow=1-smooth((age-.56)/1.53);
+    shine(x,y,127*scale,color,glow*.4);
+    for(let j=0;j<155;j++){
+      const angle=j*2.39996;
+      const speed=.55+.45*Math.sin(j*4.13)**2;
+      const d=98*scale*speed*(1-Math.exp(-age*3.7));
+      const px=x+Math.cos(angle)*d,py=y+Math.sin(angle)*d+age*age*19*scale;
+      ctx.globalAlpha=glow*(.69+.31*Math.cos(j+age*9));
+      trail(px,py,px-Math.cos(angle)*d*.21*Math.exp(-age*2),py-Math.sin(angle)*d*.21*Math.exp(-age*2)-age,color);
+      spark(px,py,j%7===0?'#fff3d7':color,1.7);
+    }
+    ctx.globalAlpha=1;
+  });
+}
+function drawSoon(){
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(draw);
+}
+function reveal(el,amount){
+  el.style.visibility=amount>0?'visible':'hidden';
+  el.style.opacity=amount;
+}
+function draw(now){
+  queued=false;
+  const idle=start===null;
+  const elapsed=idle?-1:(now-start)/1000;
+  const time=reduced.matches&&!idle?duration:elapsed-burnTime;
+  const clock=reduced.matches?0:now/1000;
+  background(clock,elapsed,time);
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.font='bold '+Math.max(3.3,step*1.33)+'px monospace';
+  if(idle||time<0){
+    opening(elapsed);
+    fuse(elapsed,clock);
+  }else{
+    for(const b of extras)accentBurst(b,time);
+    for(const b of show)letterBurst(b,time);
+    if(time>=finale)finish(time-finale);
+    reveal(flowers,smooth((time-finale-1.28)/1.07));
+    reveal(greeting,smooth((time-finale-2.78)/1.05));
+    reveal(tiny,smooth((time-finale-4)/.95));
+    if(!complete && time>=finale+4.96){
+      complete=true;
+      flowers.disabled=false;
+    }
+  }
+  if(!reduced.matches&&(idle||time<duration))drawSoon();
+}
+function ignite(){
+  if(start!==null && !complete)return;
+  start=performance.now();
+  complete=false;
+  show=newShow();
+  extras=accents();
+  button.hidden=true;
+  flowers.disabled=true;
+  for(const el of [flowers,greeting,tiny])reveal(el,0);
+  drawSoon();
+}
+button.addEventListener('click',ignite);
+flowers.addEventListener('click',ignite);
+window.addEventListener('resize',resize);
+if(reduced.addEventListener)reduced.addEventListener('change',drawSoon);
+else if(reduced.addListener)reduced.addListener(drawSoon);
+resize();
+
+</script>
+</body></html>
